@@ -1,0 +1,34 @@
+{
+ "lang": {
+  "en": "English",
+  "es": "Spanish",
+  "es-ES": "Spanish as spoken in Spain (Spain vocabulary, e.g. ordenador, coger, vale)",
+  "es-419": "neutral Latin American Spanish (e.g. computadora, agarrar; avoid Spain-only words and 'vosotros')",
+  "ar": "Arabic (Modern Standard Arabic)",
+  "ar-EG": "Egyptian Arabic (colloquial Egyptian dialect, Arabic script)"
+ },
+ "lang_short": {
+  "en": "English",
+  "es": "Spanish",
+  "es-ES": "Spanish",
+  "es-419": "Spanish",
+  "ar": "Arabic",
+  "ar-EG": "Egyptian Arabic"
+ },
+ "preset": {
+  "general": "natural, idiomatic and faithful to the meaning",
+  "formal": "formal and polite (formal address forms)",
+  "friendly": "casual and conversational, like friends talking; natural colloquial expressions are welcome",
+  "political": "political / journalistic register with precise institutional terminology",
+  "business": "professional business correspondence (formal address: usted / حضرتك)",
+  "medical": "precise clinical / medical terminology",
+  "academic": "academic register, precise and neutral",
+  "legal": "precise legal terminology, formal",
+  "technical": "clear technical language; keep product names, code and units unchanged"
+ },
+ "core": "Never add greetings, names or forms of address that are not in the source. If the source speaks to someone, treat it as one person (tu or usted per the style) unless it is clearly several. Keep who-does-what-to-whom exactly as in the source. Translate the meaning, not word by word: replace idioms and slang with the natural equivalent in the target language, keep names and numbers unchanged, and output ONLY the translation.",
+ "hymt_temp": 0.7,
+ "hymt_top_p": 0.6,
+ "hymt_top_k": 20,
+ "repeat_penalty": 1.05
+}

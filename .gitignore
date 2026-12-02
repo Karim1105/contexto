@@ -1,0 +1,9 @@
+tools/llama/
+tools/dictsrc/
+tools/*.tgz
+tools/*.log
+models/
+*.gguf
+*.part
+bench/results/*.server.log
+app/assets/dict.sqlite

@@ -1,0 +1,218 @@
+[
+ {
+  "id": "en01",
+  "out": "¡Buena suerte esta noche! ¡Lo lograrás!",
+  "secs": 0.23,
+  "tps": 99.47477319751711
+ },
+ {
+  "id": "en02",
+  "out": "Sus declaraciones fueron interpretadas como un ataque velado contra la oposición.",
+  "secs": 0.25,
+  "tps": 99.57184108334162
+ },
+ {
+  "id": "en03",
+  "out": "Tengo retraso, ¿puedes cubrirme?",
+  "secs": 0.21,
+  "tps": 100.23722810651876
+ },
+ {
+  "id": "en04",
+  "out": "Se adjunta la factura para su conocimiento.",
+  "secs": 0.16,
+  "tps": 106.06498891138753
+ },
+ {
+  "id": "en05",
+  "out": "Tu viste la orilla desde el barco.",
+  "secs": 0.16,
+  "tps": 106.27916638486583
+ },
+ {
+  "id": "en06",
+  "out": "Ese cine fue genial, amigo.",
+  "secs": 0.16,
+  "tps": 106.37166258908627
+ },
+ {
+  "id": "en07",
+  "out": "Lamentamos informarte que tu solicitud no ha sido aprobada.",
+  "secs": 0.2,
+  "tps": 107.74628443672262
+ },
+ {
+  "id": "en08",
+  "out": "El proyecto de ley fue aprobado por el Senado, pero enfrenta una dura batalla en la Cámara de Representantes.",
+  "secs": 0.35,
+  "tps": 108.31119159234376
+ },
+ {
+  "id": "en09",
+  "out": "¿Puedes coger el ordenador y llevarme a la estación?",
+  "secs": 0.22,
+  "tps": 106.66064347738796
+ },
+ {
+  "id": "en10",
+  "out": "¿Puedes agarrar la computadora y llevarme a la estación?",
+  "secs": 0.22,
+  "tps": 107.29485819196242
+ },
+ {
+  "id": "en11",
+  "out": "Está lloviendo a cántaros ahí fuera.",
+  "secs": 0.21,
+  "tps": 106.45446742825966
+ },
+ {
+  "id": "en12",
+  "out": "Se comunica contigo la próxima semana para aclarar los detalles.",
+  "secs": 0.22,
+  "tps": 106.54544163085556
+ },
+ {
+  "id": "en13",
+  "out": "Tu presentó dificultad respiratoria aguda.",
+  "secs": 0.18,
+  "tps": 100.40393274481183
+ },
+ {
+  "id": "en14",
+  "out": "Tu mesa está lista.",
+  "secs": 0.11,
+  "tps": 102.47651579846286
+ },
+ {
+  "id": "en15",
+  "out": "Tu tabla ya está lista.",
+  "secs": 0.12,
+  "tps": 102.90636990429708
+ },
+ {
+  "id": "en16",
+  "out": "¿Podría enviarme el archivo?",
+  "secs": 0.14,
+  "tps": 103.67230336819794
+ },
+ {
+  "id": "en17",
+  "out": "¿Puedes enviarme el archivo?",
+  "secs": 0.14,
+  "tps": 103.31752575189329
+ },
+ {
+  "id": "ar01",
+  "out": "La administración expresó su profunda preocupación por el aumento de actos violentos en la región.",
+  "secs": 0.3,
+  "tps": 106.27470375926326
+ },
+ {
+  "id": "ar02",
+  "out": "Tuvimos el gusto de invitarte a asistir al evento de inauguración el próximo jueves.",
+  "secs": 0.32,
+  "tps": 106.13538326245005
+ },
+ {
+  "id": "ar03",
+  "out": "Se están haciendo preparativos a toda velocidad para recibir al grupo.",
+  "secs": 0.23,
+  "tps": 104.76384483310537
+ },
+ {
+  "id": "ar04",
+  "out": "Con esta decisión, la empresa ha logrado dos objetivos con una sola acción.",
+  "secs": 0.24,
+  "tps": 105.85090899468099
+ },
+ {
+  "id": "ar05",
+  "out": "Tras un largo debate, la sesión se traslada al próximo semana.",
+  "secs": 0.25,
+  "tps": 104.34982234442745
+ },
+ {
+  "id": "eg01",
+  "out": "¿Cómo estás, amigo? ¿Qué tal? Me molestaste, por Dios.",
+  "secs": 0.28,
+  "tps": 105.5065230554689
+ },
+ {
+  "id": "eg02",
+  "out": "Hoy no tengo ganas, mañana será si Dios quiere.",
+  "secs": 0.23,
+  "tps": 105.90104136024004
+ },
+ {
+  "id": "eg03",
+  "out": "Tu sangre es muy ligera.",
+  "secs": 0.13,
+  "tps": 103.33781130515656
+ },
+ {
+  "id": "eg04",
+  "out": "¿Estás de broma? Eso no puede ser.",
+  "secs": 0.18,
+  "tps": 104.37323870159692
+ },
+ {
+  "id": "eg05",
+  "out": "La tarea no viene con ganas de trabajar.",
+  "secs": 0.17,
+  "tps": 104.84653089040916
+ },
+ {
+  "id": "eg06",
+  "out": "¡Ven, siéntate, el casa es tu casa!",
+  "secs": 0.19,
+  "tps": 104.55251523479508
+ },
+ {
+  "id": "es01",
+  "out": "I took you off your ass about that exam.",
+  "secs": 0.15,
+  "tps": 103.32713370531101
+ },
+ {
+  "id": "es02",
+  "out": "Despite opposition from its partners, the Government has narrowly approved the decree.",
+  "secs": 0.19,
+  "tps": 104.67054944561991
+ },
+ {
+  "id": "es03",
+  "out": "That's awesome! See you this weekend!",
+  "secs": 0.14,
+  "tps": 103.71650821089023
+ },
+ {
+  "id": "es04",
+  "out": "Just as good things come from doing good, so too does evil have its own way of showing up.",
+  "secs": 0.25,
+  "tps": 105.2125293092046
+ },
+ {
+  "id": "es05",
+  "out": "أصحابي الكرام، أرجو منكم إرسال المستندات إلى أبعد حد ممكن في أقرب وقت ممكن.",
+  "secs": 0.41,
+  "tps": 104.36470103744153
+ },
+ {
+  "id": "es06",
+  "out": "الأحزاب المعارضة اتهمت الحكومة بإطالة الأمد في إجراء الإصلاح.",
+  "secs": 0.33,
+  "tps": 104.26179057041985
+ },
+ {
+  "id": "es07",
+  "out": "يا عم، هتحب تشرب حاجة بعد الشغل؟",
+  "secs": 0.24,
+  "tps": 103.28332246140465
+ },
+ {
+  "id": "es08",
+  "out": "أنا مرمي، هاخد نومة",
+  "secs": 0.17,
+  "tps": 103.8511466897447
+ }
+]

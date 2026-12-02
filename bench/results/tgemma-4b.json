@@ -1,0 +1,218 @@
+[
+ {
+  "id": "en01",
+  "out": "¡Mucha suerte esta noche! Lo vas a conseguir.",
+  "secs": 5.38,
+  "tps": 22.63676852583704
+ },
+ {
+  "id": "en02",
+  "out": "Los comentarios del ministro fueron interpretados como un comentario velado dirigido a la oposición.",
+  "secs": 0.36,
+  "tps": 71.74872751521495
+ },
+ {
+  "id": "en03",
+  "out": "Estoy llegando tarde, ¿podrías cubrir mi turno?",
+  "secs": 0.29,
+  "tps": 72.41959915751866
+ },
+ {
+  "id": "en04",
+  "out": "Adjunto encontrará la factura para su referencia.",
+  "secs": 0.25,
+  "tps": 69.76095246953771
+ },
+ {
+  "id": "en05",
+  "out": "Ella vio el banco desde el barco.",
+  "secs": 0.24,
+  "tps": 68.57064490691535
+ },
+ {
+  "id": "en06",
+  "out": "Esa película era increíble, tío.",
+  "secs": 0.24,
+  "tps": 68.56888172725013
+ },
+ {
+  "id": "en07",
+  "out": "Lamentamos informarle que su solicitud no ha sido aprobada.",
+  "secs": 0.32,
+  "tps": 71.09919353200479
+ },
+ {
+  "id": "en08",
+  "out": "La propuesta fue aprobada por el Senado, pero enfrenta un desafío considerable en la Cámara de Representantes.",
+  "secs": 0.42,
+  "tps": 71.20744083848457
+ },
+ {
+  "id": "en09",
+  "out": "¿Podrías coger la computadora y llevarme a la estación?",
+  "secs": 0.33,
+  "tps": 71.11532535261348
+ },
+ {
+  "id": "en10",
+  "out": "¿Podrías tomar el ordenador y llevarme a la estación?",
+  "secs": 0.33,
+  "tps": 68.31501027164977
+ },
+ {
+  "id": "en11",
+  "out": "Está lloviendo a cántaros afuera.",
+  "secs": 0.27,
+  "tps": 67.5643719553805
+ },
+ {
+  "id": "en12",
+  "out": "Hablemos la semana que viene para aclarar los detalles.",
+  "secs": 0.3,
+  "tps": 67.59002145983182
+ },
+ {
+  "id": "en13",
+  "out": "El paciente presentaba dificultad para respirar repentina.",
+  "secs": 0.28,
+  "tps": 67.42675003064853
+ },
+ {
+  "id": "en14",
+  "out": "Su mesa está lista.",
+  "secs": 0.19,
+  "tps": 68.3835496532954
+ },
+ {
+  "id": "en15",
+  "out": "Su tabla está lista.",
+  "secs": 0.19,
+  "tps": 68.43502778462128
+ },
+ {
+  "id": "en16",
+  "out": "¿Podría enviarme el archivo?",
+  "secs": 0.24,
+  "tps": 66.91984675355093
+ },
+ {
+  "id": "en17",
+  "out": "¿Podrías enviarme el archivo?",
+  "secs": 0.26,
+  "tps": 66.92743578684356
+ },
+ {
+  "id": "ar01",
+  "out": "The government expressed its deep concern about the escalating violence in the region.",
+  "secs": 0.33,
+  "tps": 71.81512734360975
+ },
+ {
+  "id": "ar02",
+  "out": "We are pleased to invite you to attend the opening ceremony next Thursday.",
+  "secs": 0.32,
+  "tps": 70.34751673265934
+ },
+ {
+  "id": "ar03",
+  "out": "Las preparaciones están en marcha para recibir a la delegación.",
+  "secs": 0.31,
+  "tps": 70.3604076573773
+ },
+ {
+  "id": "ar04",
+  "out": "With this decision, the company achieved two goals simultaneously.",
+  "secs": 0.28,
+  "tps": 70.19514249613927
+ },
+ {
+  "id": "ar05",
+  "out": "After a lengthy discussion, the meeting was adjourned until next week.",
+  "secs": 0.3,
+  "tps": 71.19971520113918
+ },
+ {
+  "id": "eg01",
+  "out": "Hey mate, how are you? What's up? I really miss you.",
+  "secs": 0.38,
+  "tps": 70.72959659166555
+ },
+ {
+  "id": "eg02",
+  "out": "I don't have time today, let's do it tomorrow, if possible.",
+  "secs": 0.39,
+  "tps": 67.83595757991452
+ },
+ {
+  "id": "eg03",
+  "out": "This guy is incredibly laid-back.",
+  "secs": 0.24,
+  "tps": 66.73674024392278
+ },
+ {
+  "id": "eg04",
+  "out": "¿Estás bromeando? Esto no es posible en absoluto.",
+  "secs": 0.33,
+  "tps": 66.9174477685421
+ },
+ {
+  "id": "eg05",
+  "out": "This situation is causing me a lot of stress.",
+  "secs": 0.28,
+  "tps": 66.07201850016519
+ },
+ {
+  "id": "eg06",
+  "out": "Please, have a seat. This is your home.",
+  "secs": 0.28,
+  "tps": 70.05655474601315
+ },
+ {
+  "id": "es01",
+  "out": "They really messed with me about the exam.",
+  "secs": 0.27,
+  "tps": 67.85590421762143
+ },
+ {
+  "id": "es02",
+  "out": "The government has approved the decree at the last minute, despite opposition from its partners.",
+  "secs": 0.37,
+  "tps": 67.32833255443694
+ },
+ {
+  "id": "es03",
+  "out": "That's great! See you this weekend.",
+  "secs": 0.27,
+  "tps": 66.05936094174226
+ },
+ {
+  "id": "es04",
+  "out": "Every cloud has a silver lining.",
+  "secs": 0.22,
+  "tps": 69.48787436592315
+ },
+ {
+  "id": "es05",
+  "out": "عزيزي السيد، سأكون ممتنًا لو أرسلت لي الوثائق في أقرب وقت ممكن.",
+  "secs": 0.5,
+  "tps": 71.01419191312232
+ },
+ {
+  "id": "es06",
+  "out": "The opposition accused the executive of delaying the reform.",
+  "secs": 0.27,
+  "tps": 67.90802537043828
+ },
+ {
+  "id": "es07",
+  "out": "يا صاحبي، إيه رأيك نطلب حاجة بعد الشغل؟",
+  "secs": 0.38,
+  "tps": 67.12338536794104
+ },
+ {
+  "id": "es08",
+  "out": "أنا تعبت جداً، أنا رايح أنام.",
+  "secs": 0.31,
+  "tps": 68.59542943377112
+ }
+]

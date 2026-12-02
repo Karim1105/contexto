@@ -1,0 +1,36 @@
+{"id":"en01","src":"en","tgt":"es-419","preset":"friendly","text":"Break a leg tonight! You've got this.","expect":"idiom → ¡Mucha suerte! / ¡Tú puedes! — never 'rómpete una pierna'"}
+{"id":"en02","src":"en","tgt":"es-ES","preset":"political","text":"The minister's remarks were seen as a thinly veiled jab at the opposition.","expect":"'pulla/dardo apenas velado/disimulado' contra la oposición"}
+{"id":"en03","src":"en","tgt":"es-419","preset":"friendly","text":"I'm running late, can you cover for me?","expect":"voy tarde/se me hizo tarde; ¿me cubres?"}
+{"id":"en04","src":"en","tgt":"es-ES","preset":"business","text":"Please find attached the invoice for your records.","expect":"Le adjunto la factura para su archivo/registro (usted)"}
+{"id":"en05","src":"en","tgt":"es-ES","preset":"general","context":"We were on a river cruise.","text":"She saw the bank from the boat.","expect":"orilla, not banco"}
+{"id":"en06","src":"en","tgt":"es-ES","preset":"friendly","text":"That movie was sick, bro.","expect":"Spain slang: brutal/una pasada, tío"}
+{"id":"en07","src":"en","tgt":"es-419","preset":"formal","text":"We regret to inform you that your application has not been successful.","expect":"Lamentamos informarle que su solicitud no ha sido aceptada/seleccionada"}
+{"id":"en08","src":"en","tgt":"es-419","preset":"political","text":"The bill passed the Senate but faces an uphill battle in the House.","expect":"proyecto de ley; Cámara (de Representantes); tarea cuesta arriba/difícil batalla — not 'factura'"}
+{"id":"en09","src":"en","tgt":"es-ES","preset":"friendly","text":"Can you grab the computer and drive me to the station?","expect":"Spain: coge el ordenador, llévame en coche"}
+{"id":"en10","src":"en","tgt":"es-419","preset":"friendly","text":"Can you grab the computer and drive me to the station?","expect":"LatAm: agarra/toma la computadora, llévame (no 'coger')"}
+{"id":"en11","src":"en","tgt":"es-ES","preset":"friendly","text":"It's raining cats and dogs out there.","expect":"llueve a cántaros/a mares"}
+{"id":"en12","src":"en","tgt":"es-419","preset":"business","text":"Let's touch base next week to iron out the details.","expect":"hablemos/pongámonos en contacto la próxima semana para afinar/pulir los detalles"}
+{"id":"en13","src":"en","tgt":"es-ES","preset":"medical","text":"The patient presented with acute shortness of breath.","expect":"El paciente presentó disnea aguda / dificultad respiratoria aguda"}
+{"id":"en14","src":"en","tgt":"es-ES","preset":"general","context":"A waiter speaking to a customer in a restaurant.","text":"Your table is ready.","expect":"Su mesa está lista"}
+{"id":"en15","src":"en","tgt":"es-ES","preset":"general","context":"A data analyst talking to a manager about a quarterly report.","text":"Your table is ready.","expect":"Su tabla está lista (tabla, not mesa)"}
+{"id":"en16","src":"en","tgt":"es-ES","preset":"formal","text":"Can you send me the file?","expect":"¿Podría enviarme el archivo? (usted, conditional)"}
+{"id":"en17","src":"en","tgt":"es-ES","preset":"friendly","text":"Can you send me the file?","expect":"¿Me pasas/mandas el archivo? (tú)"}
+{"id":"ar01","src":"ar","tgt":"es-ES","preset":"political","text":"أعربت الحكومة عن قلقها البالغ إزاء تصاعد أعمال العنف في المنطقة.","expect":"El Gobierno expresó su profunda preocupación por la escalada de violencia en la región"}
+{"id":"ar02","src":"ar","tgt":"es-419","preset":"formal","text":"يسرّنا دعوتكم لحضور حفل الافتتاح يوم الخميس المقبل.","expect":"Nos complace invitarle(s) a la ceremonia de inauguración el próximo jueves"}
+{"id":"ar03","src":"ar","tgt":"es-ES","preset":"general","text":"الاستعدادات تجري على قدم وساق لاستقبال الوفد.","expect":"idiom → a toda marcha / a pleno ritmo — not 'pie y pierna'"}
+{"id":"ar04","src":"ar","tgt":"es-419","preset":"business","text":"بهذا القرار ضربت الشركة عصفورين بحجر واحد.","expect":"mató dos pájaros de un tiro"}
+{"id":"ar05","src":"ar","tgt":"es-ES","preset":"political","text":"وبعد نقاش طويل، رُفعت الجلسة إلى الأسبوع القادم.","expect":"se levantó/aplazó la sesión hasta la próxima semana"}
+{"id":"eg01","src":"ar-EG","tgt":"es-419","preset":"friendly","text":"إزيك يا صاحبي؟ عامل إيه؟ وحشتني والله.","expect":"¿Qué onda/Qué tal, amigo? ¿Cómo estás? Te extrañé un montón, en serio"}
+{"id":"eg02","src":"ar-EG","tgt":"es-419","preset":"friendly","text":"مش فاضي النهارده، خليها بكرة إن شاء الله.","expect":"Hoy no puedo/no tengo tiempo, dejémoslo para mañana, si Dios quiere/ojalá"}
+{"id":"eg03","src":"ar-EG","tgt":"es-ES","preset":"friendly","text":"الواد ده دمه خفيف أوي.","expect":"Este chaval es muy gracioso/salado — not 'sangre ligera'"}
+{"id":"eg04","src":"ar-EG","tgt":"es-ES","preset":"friendly","text":"هو انت بتهزر؟ الكلام ده مينفعش خالص.","expect":"¿Estás de broma? Eso no puede ser / no vale para nada"}
+{"id":"eg05","src":"ar-EG","tgt":"es-419","preset":"friendly","text":"الشغلانة دي مش جايبة همها.","expect":"Este trabajo no vale la pena / no compensa"}
+{"id":"eg06","src":"ar-EG","tgt":"es-ES","preset":"friendly","text":"اتفضل اقعد، البيت بيتك.","expect":"Siéntate, estás en tu casa"}
+{"id":"es01","src":"es","tgt":"en","preset":"friendly","text":"Me tomó el pelo con lo del examen.","expect":"He was pulling my leg about the exam"}
+{"id":"es02","src":"es","tgt":"en","preset":"political","text":"El Gobierno ha aprobado in extremis el decreto pese a la oposición de sus socios.","expect":"at the last minute / at the eleventh hour; coalition partners"}
+{"id":"es03","src":"es","tgt":"en","preset":"friendly","text":"¡Qué guay! Nos vemos el finde.","expect":"So cool! See you this weekend"}
+{"id":"es04","src":"es","tgt":"en","preset":"general","text":"No hay mal que por bien no venga.","expect":"Every cloud has a silver lining"}
+{"id":"es05","src":"es","tgt":"ar","preset":"formal","text":"Estimado señor, le agradecería que me enviara la documentación a la mayor brevedad.","expect":"MSA formal: السيد المحترم، أكون ممتنًا لو تفضلتم بإرسال الوثائق في أقرب وقت ممكن"}
+{"id":"es06","src":"es","tgt":"ar","preset":"political","text":"La oposición acusó al Ejecutivo de dar largas a la reforma.","expect":"اتهمت المعارضة الحكومة بالمماطلة في الإصلاح"}
+{"id":"es07","src":"es","tgt":"ar-EG","preset":"friendly","text":"Oye, ¿te apetece tomar algo después del curro?","expect":"Egyptian: بقولك، تحب نشرب حاجة بعد الشغل؟"}
+{"id":"es08","src":"es","tgt":"ar-EG","preset":"friendly","text":"Estoy hecho polvo, me voy a la cama.","expect":"Egyptian: أنا هلكان/مهدود خالص، هروح أنام"}
