@@ -49,7 +49,18 @@ Data: ArzEn-MultiGenre (CC BY 4.0, human EGY↔EN) and MADAR (Cairo/MSA/EN; rese
 Spanish targets come from translating the **human** English side with the base model (pivoting).
 Results are in `finetune/out/eval_*.json` and `bench/results/`. v1 improved Egyptian scores on 500 held-out
 sentences (EG→EN chrF++ 39.8→47.6, EG→ES 42.6→46.1, ES→EG 30.7→32.3) but forgot preset/context control.
-v2 mixes in replay data to prevent that.
+v2 mixes in 5.5k replay examples (the base model's own outputs across all presets and contexts) to prevent that.
+
+| Held-out chrF++ (500 sentences) | Base | v1 | **v2 (shipped)** |
+|---|---|---|---|
+| Egyptian → English | 39.8 | 47.6 | **46.6** |
+| Egyptian → Spanish | 42.6 | 46.1 | **45.8** |
+| Spanish → Egyptian | 30.7 | 32.3 | **31.6** |
+| English → Spanish (drift from base) | — | large | small |
+
+On the 36-case bench, v2 brings back everything v1 broke (formal *usted*, *tabla* vs *mesa* from context, no
+*computer → car*, no tokenized punctuation). The app applies the adapter only to requests involving Egyptian;
+all other directions use the untouched base model.
 
 ## Credits and licences
 Hy-MT3 (Tencent, Apache-2.0) · llama.cpp (MIT) · llamadart (MIT) · Wiktionary via kaikki.org (CC BY-SA) ·

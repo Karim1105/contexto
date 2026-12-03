@@ -1,218 +1,218 @@
 [
  {
   "id": "en01",
-  "out": "¡Buena suerte esta noche!",
-  "secs": 0.44,
-  "tps": 37.05384850534039
+  "out": "¡Que te vaya bien esta noche! Puedes con esto.",
+  "secs": 0.67,
+  "tps": 34.970578086969496
  },
  {
   "id": "en02",
-  "out": "Los comentarios del ministro se consideraron una indirecta velada contra la oposición.",
-  "secs": 0.73,
-  "tps": 37.6914577270464
+  "out": "Los comentarios del ministro se interpretaron como una pulla velada contra la oposición.",
+  "secs": 0.75,
+  "tps": 37.58035148902748
  },
  {
   "id": "en03",
-  "out": "Llego tarde. ¿Podrías encargarte de esto?",
-  "secs": 0.63,
-  "tps": 37.342600937050335
+  "out": "Estoy llegando tarde, ¿podés cubrirme?",
+  "secs": 0.57,
+  "tps": 37.483528872408954
  },
  {
   "id": "en04",
-  "out": "Adjunto la factura para que lo tengas por escrito.",
+  "out": "Tenga a bien encontrar adjunta la factura para sus registros.",
   "secs": 0.57,
-  "tps": 37.208237331310734
+  "tps": 36.84838589897306
  },
  {
   "id": "en05",
   "out": "Vio la orilla desde el barco.",
-  "secs": 0.5,
-  "tps": 36.82942818629798
+  "secs": 0.51,
+  "tps": 34.89658397339485
  },
  {
   "id": "en06",
-  "out": "Esa peli estaba guapísima, tío.",
-  "secs": 0.57,
-  "tps": 36.979408158795266
+  "out": "Esa peli flipaba, tío.",
+  "secs": 0.51,
+  "tps": 36.76173250692959
  },
  {
   "id": "en07",
-  "out": "Lamentamos informarle que su solicitud no ha sido aprobada.",
-  "secs": 0.66,
-  "tps": 36.808602170327205
+  "out": "Lamentamos informarle que su solicitud no ha sido aceptada.",
+  "secs": 0.67,
+  "tps": 35.06278576170396
  },
  {
   "id": "en08",
-  "out": "El proyecto de ley pasó el Senado, pero enfrenta una dura batalla en la Cámara.",
-  "secs": 0.85,
-  "tps": 36.748904323428704
+  "out": "El proyecto de ley fue aprobado por el Senado, pero enfrenta una tarea difícil en la Cámara de Representantes.",
+  "secs": 0.99,
+  "tps": 36.75694808421425
  },
  {
   "id": "en09",
-  "out": "¿Me coges el coche y me llevas a la estación?",
-  "secs": 0.66,
-  "tps": 37.030351001439556
+  "out": "¿Podrías coger el ordenador y llevarme a la estación?",
+  "secs": 0.7,
+  "tps": 36.993756759521
  },
  {
   "id": "en10",
-  "out": "¿Podrías tomar el auto y llevarme a la estación?",
-  "secs": 0.63,
-  "tps": 36.837568425783346
+  "out": "¿Podrías agarrar la computadora y llevarme a la estación?",
+  "secs": 0.72,
+  "tps": 37.16689173284438
  },
  {
   "id": "en11",
-  "out": "Ahí fuera está cayendo un chaparrón.",
-  "secs": 0.55,
-  "tps": 36.90173069116942
+  "out": "Está lloviendo a cántaros ahí fuera.",
+  "secs": 0.65,
+  "tps": 36.89492325855962
  },
  {
   "id": "en12",
-  "out": "Vamos a revisar los detalles la próxima semana.",
-  "secs": 0.53,
-  "tps": 36.278726154982714
+  "out": "Propongamos coordinarnos la próxima semana para definir los detalles.",
+  "secs": 0.68,
+  "tps": 35.782442748091604
  },
  {
   "id": "en13",
   "out": "El paciente presentó disnea aguda.",
-  "secs": 0.47,
-  "tps": 36.75854942595398
+  "secs": 0.63,
+  "tps": 37.15492364663191
  },
  {
   "id": "en14",
   "out": "Tu mesa está lista.",
-  "secs": 0.38,
-  "tps": 36.70290466787541
+  "secs": 0.4,
+  "tps": 34.4006715011077
  },
  {
   "id": "en15",
-  "out": "Tu mesa está lista.",
-  "secs": 0.38,
-  "tps": 36.64856227690188
+  "out": "Tu tabla está lista.",
+  "secs": 0.4,
+  "tps": 34.573842813481036
  },
  {
   "id": "en16",
-  "out": "¿Podrías enviarme el archivo?",
-  "secs": 0.49,
-  "tps": 36.72015569346014
+  "out": "¿Podría enviarme el archivo?",
+  "secs": 0.51,
+  "tps": 34.78865889719952
  },
  {
   "id": "en17",
-  "out": "¿Me mandas el archivo?",
-  "secs": 0.37,
-  "tps": 36.680325721292405
+  "out": "¿Me envías el archivo?",
+  "secs": 0.38,
+  "tps": 35.454706612302786
  },
  {
   "id": "ar01",
-  "out": "El Gobierno ha expresado su profunda preocupación por el aumento de la violencia en la zona.",
-  "secs": 0.82,
-  "tps": 37.30885872201169
+  "out": "El Gobierno ha expresado su profunda preocupación por el aumento de los actos de violencia en la región.",
+  "secs": 0.93,
+  "tps": 37.42716673353653
  },
  {
   "id": "ar02",
-  "out": "Nos complace invitarte a la ceremonia de inauguración el próximo jueves.",
-  "secs": 0.72,
-  "tps": 37.003419551300894
+  "out": "Nos complace invitarlo a asistir al acto de inauguración el próximo jueves.",
+  "secs": 0.83,
+  "tps": 37.37472792087948
  },
  {
   "id": "ar03",
-  "out": "Los preparativos para recibir al grupo van a toda máquina.",
-  "secs": 0.6,
-  "tps": 36.973518428454824
+  "out": "Se están haciendo los preparativos a toda pastilla para recibir al grupo.",
+  "secs": 0.66,
+  "tps": 37.20708720597099
  },
  {
   "id": "ar04",
-  "out": "Con esta decisión, la empresa se llevó dos pájaros de un tiro.",
-  "secs": 0.76,
-  "tps": 37.46795503845395
+  "out": "Con esta decisión, la empresa logró dos objetivos al mismo tiempo.",
+  "secs": 0.7,
+  "tps": 37.243947858473
  },
  {
   "id": "ar05",
-  "out": "Tras una larga discusión, la sesión se aplazó hasta la semana que viene.",
-  "secs": 0.81,
-  "tps": 37.55022342382937
+  "out": "Tras un largo debate, la sesión se aplazó hasta la próxima semana.",
+  "secs": 0.75,
+  "tps": 35.13514630688277
  },
  {
   "id": "eg01",
-  "out": "¿Cómo estás, amigo? ¿Qué tal? Te extrañé mucho.",
-  "secs": 0.71,
-  "tps": 37.57038922923241
+  "out": "¿Cómo estás? ¿Qué tal? Te extrañé.",
+  "secs": 0.65,
+  "tps": 37.17314187395119
  },
  {
   "id": "eg02",
-  "out": "Hoy no estoy libre; que sea mañana, si Dios quiere.",
-  "secs": 0.63,
-  "tps": 37.38327739192895
+  "out": "No tengo tiempo hoy. Quizá mañana.",
+  "secs": 0.53,
+  "tps": 35.389182706486054
  },
  {
   "id": "eg03",
-  "out": "Este tío es un poco chiflado.",
-  "secs": 0.55,
-  "tps": 37.231089990929156
+  "out": "Es un tipo muy alegre.",
+  "secs": 0.5,
+  "tps": 34.671058334055644
  },
  {
   "id": "eg04",
-  "out": "¿En serio? Eso no tiene ningún sentido.",
-  "secs": 0.58,
-  "tps": 37.21137923977152
+  "out": "¿Estás de coña? Eso no puede ser.",
+  "secs": 0.63,
+  "tps": 36.574489574863755
  },
  {
   "id": "eg05",
-  "out": "Ese trabajo no le hace gracia.",
-  "secs": 0.5,
-  "tps": 37.3918751609928
+  "out": "Este trabajo no le causa ningún problema.",
+  "secs": 0.49,
+  "tps": 36.584306247227595
  },
  {
   "id": "eg06",
-  "out": "Siéntate, aquí estás en casa.",
-  "secs": 0.57,
-  "tps": 35.078432185418215
+  "out": "Ponte cómodo, es tu casa.",
+  "secs": 0.52,
+  "tps": 34.897382308578166
  },
  {
   "id": "es01",
-  "out": "He made fun of me about the exam.",
-  "secs": 0.49,
-  "tps": 37.13361499867969
+  "out": "They played me for a fool with that exam thing.",
+  "secs": 0.56,
+  "tps": 36.35366163994672
  },
  {
   "id": "es02",
-  "out": "The government has passed the decree in extremis despite opposition from its partners.",
-  "secs": 0.64,
-  "tps": 37.37265268597255
+  "out": "The Government has approved the decree at the last moment despite opposition from its partners.",
+  "secs": 0.68,
+  "tps": 37.30847345385524
  },
  {
   "id": "es03",
-  "out": "Cool! See you this weekend.",
-  "secs": 0.48,
-  "tps": 35.5886360401033
+  "out": "Awesome! See you this weekend.",
+  "secs": 0.44,
+  "tps": 37.00434008045801
  },
  {
   "id": "es04",
-  "out": "All's well that ends well.",
+  "out": "Every cloud has a silver lining.",
   "secs": 0.43,
-  "tps": 36.88909031503283
+  "tps": 37.06625858481024
  },
  {
   "id": "es05",
-  "out": "سيدي العزيز ، سأكون ممتنا لو أرسلت لي الوثائق في أقرب وقت ممكن .",
-  "secs": 1.53,
-  "tps": 37.36048195021716
+  "out": "يا سيدي الكريم، أرجو من سيادتكم إرسال المستندات في أقرب وقت ممكن.",
+  "secs": 1.57,
+  "tps": 37.250695487416884
  },
  {
   "id": "es06",
-  "out": "واتهمت المعارضة الحكومة بالتسويف في مجال الإصلاح .",
-  "secs": 1.13,
-  "tps": 37.314192283425044
+  "out": "اتهمت المعارضة السلطة التنفيذية بإطالة أمد إصلاح القانون.",
+  "secs": 1.27,
+  "tps": 37.35657043089821
  },
  {
   "id": "es07",
-  "out": "هاي، تحب نخرج ونشرب حاجة بعد الشغل؟",
-  "secs": 1.02,
-  "tps": 37.39344480018361
+  "out": "تحب نخرج ونشرب حاجة بعد الشغل؟",
+  "secs": 0.92,
+  "tps": 37.41277212179803
  },
  {
   "id": "es08",
-  "out": "أنا مهدود وحاسس إني مش قادر أعمل حاجة، هروح أنام.",
-  "secs": 1.18,
-  "tps": 37.324057061018436
+  "out": "أنا مهدود، أنا رايح أنام.",
+  "secs": 0.8,
+  "tps": 35.123588817388764
  }
 ]

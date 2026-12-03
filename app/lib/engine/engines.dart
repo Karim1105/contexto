@@ -28,14 +28,20 @@ class LocalEngine extends TranslationEngine {
 
   /// Optional Egyptian-Arabic LoRA adapter: applied only to requests that involve
   /// Egyptian, so every other direction runs on the untouched base model.
-  final String? _egyptAdapter;
+  String? _egyptAdapter;
   bool _adapterOn = false;
 
   static Future<LocalEngine> load(String label, String path, PromptSpec spec,
       {required bool gpu, String? egyptAdapter}) async {
     final engine = await LlamaEngine.load(
       LlamaModel(ModelSource.path(path)),
-      params: ModelParams(contextSize: 4096, gpuLayers: gpu ? ModelParams.maxGpuLayers : 0),
+      params: ModelParams(
+        contextSize: 4096,
+        gpuLayers: gpu ? ModelParams.maxGpuLayers : 0,
+        // Offload only the layers that fit in free VRAM (a full offload that doesn't fit can
+        // crash the driver), leaving room for the adapter, which is allocated later.
+        gpuMemoryFit: gpu ? GpuMemoryFit(marginBytes: (egyptAdapter != null ? 512 : 256) << 20) : null,
+      ),
     );
     return LocalEngine._(label, engine, spec, egyptAdapter);
   }
@@ -45,8 +51,16 @@ class LocalEngine extends TranslationEngine {
     if (adapter == null) return;
     final want = r.src == 'ar-EG' || r.tgt == 'ar-EG';
     if (want == _adapterOn) return;
-    want ? await _engine.setLora(adapter) : await _engine.removeLora(adapter);
-    _adapterOn = want;
+    try {
+      final src = ModelSource.path(adapter);
+      want ? await _engine.setLoraSource(src) : await _engine.removeLoraSource(src);
+      _adapterOn = want;
+    } on LlamaException catch (e) {
+      // e.g. no VRAM left for it: keep translating with the base model.
+      // ignore: avoid_print
+      print('Egyptian adapter disabled: $e');
+      _egyptAdapter = null;
+    }
   }
 
   @override
