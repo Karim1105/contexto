@@ -71,7 +71,9 @@ class LocalEngine extends TranslationEngine {
         .create(
           [LlamaChatMessage.fromText(role: LlamaChatRole.user, text: prompt)],
           params: GenerationParams(
-              maxTokens: 1024, temp: _spec.temp, topK: _spec.topK, topP: _spec.topP, penalty: _spec.repeatPenalty),
+              // A translation needs far fewer tokens than source characters; the cap only
+              // stops a model that has started repeating itself.
+              maxTokens: (r.text.length + 64).clamp(64, 1024), temp: _spec.temp, topK: _spec.topK, topP: _spec.topP, penalty: _spec.repeatPenalty),
           enableThinking: false,
         )
         .textDeltas();

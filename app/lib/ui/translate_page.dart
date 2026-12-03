@@ -16,6 +16,9 @@ class TranslatePage extends StatefulWidget {
 class _TranslatePageState extends State<TranslatePage> {
   late final _input = TextEditingController(text: widget.state.input);
   final _context = TextEditingController();
+  // Buttons and chips take keyboard focus on desktop; give it back to the text box so the
+  // user can keep typing after switching language or preset.
+  final _focus = FocusNode();
   bool _showContext = false;
 
   AppState get s => widget.state;
@@ -24,6 +27,7 @@ class _TranslatePageState extends State<TranslatePage> {
   void dispose() {
     _input.dispose();
     _context.dispose();
+    _focus.dispose();
     super.dispose();
   }
 
@@ -59,7 +63,10 @@ class _TranslatePageState extends State<TranslatePage> {
           isExpanded: true,
           underline: const SizedBox(),
           items: [for (final l in items) DropdownMenuItem(value: l, child: Text(langLabels[l]!, overflow: TextOverflow.ellipsis))],
-          onChanged: (v) => v == null ? null : on(v),
+          onChanged: (v) {
+            if (v != null) on(v);
+            _focus.requestFocus();
+          },
         );
     return Card(
       child: Padding(
@@ -72,6 +79,7 @@ class _TranslatePageState extends State<TranslatePage> {
             onPressed: () {
               s.swap(s.output);
               s.translate();
+              _focus.requestFocus();
             },
           ),
           Expanded(child: dd(s.tgt, targetsFor(s.src), (v) {
@@ -95,19 +103,25 @@ class _TranslatePageState extends State<TranslatePage> {
                 onSelected: (_) {
                   s.setPreset(p);
                   s.translate();
+                  _focus.requestFocus();
                 },
               ),
             ),
           ActionChip(
             avatar: Icon(_showContext ? Icons.expand_less : Icons.add_comment_outlined, size: 18),
             label: const Text('Context'),
-            onPressed: () => setState(() => _showContext = !_showContext),
+            onPressed: () {
+              setState(() => _showContext = !_showContext);
+              if (!_showContext) _focus.requestFocus(); // opening it focuses the context box (autofocus)
+            },
           ),
         ]),
       );
 
   Widget _contextBox() => TextField(
+        key: const Key('context'),
         controller: _context,
+        autofocus: true,
         minLines: 1,
         maxLines: 3,
         decoration: const InputDecoration(
@@ -125,7 +139,9 @@ class _TranslatePageState extends State<TranslatePage> {
         child: Column(children: [
           Expanded(
             child: TextField(
+              key: const Key('source'),
               controller: _input,
+              focusNode: _focus,
               maxLines: null,
               expands: true,
               textDirection: isRtl(s.src) ? TextDirection.rtl : TextDirection.ltr,
@@ -200,6 +216,7 @@ class _TranslatePageState extends State<TranslatePage> {
                 ? null
                 : () {
                     Clipboard.setData(ClipboardData(text: s.output));
+                    _focus.requestFocus();
                     ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Copied')));
                   },
           ),

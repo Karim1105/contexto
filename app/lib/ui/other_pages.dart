@@ -18,6 +18,13 @@ class _DictionaryPageState extends State<DictionaryPage> {
   String _q = '';
   String _lang = 'en';
   String _tgt = 'es';
+  final _focus = FocusNode(); // the direction menu takes focus; give it back to the search box
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -31,14 +38,23 @@ class _DictionaryPageState extends State<DictionaryPage> {
         ),
       );
     }
-    final entries = d.lookup(_q, _lang, _tgt);
-    final examples = d.examples(_q, _lang, _tgt);
+    // A bad query must never take the page down (an exception here grays out the screen).
+    List<DictEntry> entries = [];
+    List<Example> examples = [];
+    try {
+      entries = d.lookup(_q, _lang, _tgt);
+      examples = d.examples(_q, _lang, _tgt);
+    } catch (e) {
+      debugPrint('dictionary: $e');
+    }
     return Padding(
       padding: const EdgeInsets.all(12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         Row(children: [
           Expanded(
             child: TextField(
+              key: const Key('dict-search'),
+              focusNode: _focus,
               decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Look up a word'),
               textDirection: _lang == 'ar' ? TextDirection.rtl : TextDirection.ltr,
               onChanged: (v) => setState(() => _q = v),
@@ -46,6 +62,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
           ),
           const SizedBox(width: 8),
           DropdownButton<String>(
+            key: const Key('dict-dir'),
             value: '$_lang>$_tgt',
             items: const [
               DropdownMenuItem(value: 'en>es', child: Text('EN → ES')),
@@ -53,10 +70,13 @@ class _DictionaryPageState extends State<DictionaryPage> {
               DropdownMenuItem(value: 'es>en', child: Text('ES → EN')),
               DropdownMenuItem(value: 'es>ar', child: Text('ES → AR')),
             ],
-            onChanged: (v) => setState(() {
-              _lang = v!.split('>')[0];
-              _tgt = v.split('>')[1];
-            }),
+            onChanged: (v) {
+              setState(() {
+                _lang = v!.split('>')[0];
+                _tgt = v.split('>')[1];
+              });
+              _focus.requestFocus();
+            },
           ),
         ]),
         const SizedBox(height: 8),

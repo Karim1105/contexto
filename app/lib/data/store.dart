@@ -76,6 +76,9 @@ class Dictionary {
   final File file;
   bool get available => _db != null;
 
+  /// Opens a dictionary file directly (tests).
+  factory Dictionary.openFile(String path) => Dictionary._(sqlite3.open(path, mode: OpenMode.readOnly), File(path));
+
   /// Bump when assets/dict.sqlite is rebuilt so installed apps refresh their copy.
   static const version = 2;
 
@@ -97,10 +100,12 @@ class Dictionary {
   List<DictEntry> lookup(String query, String lang, String targetLang) {
     final db = _db;
     if (db == null || query.trim().isEmpty) return [];
+    final n = _norm(query);
+    if (n.isEmpty) return [];
     final rows = db.select(
         'SELECT word, lang, pos, senses FROM entries WHERE lang = ? AND tgt = ? AND norm >= ? AND norm < ? '
         'ORDER BY norm = ? DESC, freq DESC, length(word) LIMIT 40',
-        [lang, targetLang, _norm(query), '${_norm(query)}￿']);
+        [lang, targetLang, n, '$n\u{FFFF}', n]);
     return [
       for (final r in rows) DictEntry(r['word'], r['lang'], r['pos'], (r['senses'] as String).split('\u001f'))
     ];
@@ -110,7 +115,8 @@ class Dictionary {
   List<Example> examples(String query, String lang, String targetLang, {int limit = 8}) {
     final db = _db;
     if (db == null || query.trim().isEmpty) return [];
-    final q = '"${query.replaceAll('"', '')}"';
+    final q = '"${query.replaceAll('"', '').trim()}"';
+    if (q == '""') return [];
     return [
       for (final r in db.select(
           'SELECT src, tgt FROM examples WHERE examples MATCH ? AND src_lang = ? AND tgt_lang = ? LIMIT ?',

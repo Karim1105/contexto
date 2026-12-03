@@ -191,7 +191,10 @@ class AppState extends ChangeNotifier {
 
     final cloud = cloudEnabled && cloudKey.isNotEmpty ? CloudEngine(cloudKey, spec) : null;
     final best = <TranslationEngine>[if (mode != Mode.fast) ?cloud, if (mode != Mode.fast) ?full, ?lite];
-    final draft = mode == Mode.auto && lite != null && (full != null || cloud != null) ? lite : null;
+    // The fast draft only helps when the final engine is slow (7B on CPU, or the network):
+    // a 7B on the GPU streams its answer sooner than the 1.8B on the CPU can draft it.
+    final slowBest = cloud != null || (full != null && !fullOnGpu);
+    final draft = mode == Mode.auto && lite != null && slowBest ? lite : null;
 
     if (draft != null) {
       await _run(draft, req, gen, isPreview: true);
@@ -230,7 +233,8 @@ class AppState extends ChangeNotifier {
       for (final s in segments) {
         final buf = StringBuffer();
         final hints = glossary.hintsFor(s, req.src, req.tgt);
-        await for (final d in e.translate(req.withText(s), hints: hints, precedingText: prev)) {
+        // The 1.8B tends to translate the preceding text too, so only bigger engines get it.
+        await for (final d in e.translate(req.withText(s), hints: hints, precedingText: e == lite ? null : prev)) {
           if (gen != _gen) return false;
           buf.write(d);
           _show([...done, buf.toString()].join('\n'), e.label, isPreview);
