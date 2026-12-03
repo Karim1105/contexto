@@ -24,7 +24,13 @@ const catalog = [
   ModelInfo('full', 'Best (7B)', 'Highest offline quality; GPU laptops, 16 GB RAM or flagship phones',
       'Hy-MT3-7B-Q4_K_M.gguf', 'https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/main/Hy-MT3-7B-Q4_K_M.gguf',
       5145531232, 'e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9'),
+  // Our Egyptian-Arabic fine-tune (LoRA for the 7B). URL/hash filled in once hosted on Hugging Face.
+  ModelInfo('egypt', 'Egyptian boost', 'Improves Egyptian Arabic with the Best model (add-on)', 'egypt-lora.gguf',
+      '', 0, ''),
 ];
+
+/// Models the user picks as engines (the adapter is an add-on, not an engine).
+final engineModels = catalog.where((m) => m.id != 'egypt').toList();
 
 class Hardware {
   Hardware(this.ramGb, this.gpuName, this.vramGb);
@@ -96,13 +102,14 @@ class ModelManager {
 
   bool installed(ModelInfo m) {
     final f = File(pathOf(m));
-    return f.existsSync() && f.lengthSync() == m.bytes;
+    return f.existsSync() && (m.bytes == 0 || f.lengthSync() == m.bytes);
   }
 
   ModelInfo byId(String id) => catalog.firstWhere((m) => m.id == id);
 
   /// Resumable download with progress (0..1) and SHA-256 verification.
   Future<void> download(ModelInfo m, void Function(double) onProgress, {bool Function()? cancelled}) async {
+    if (m.url.isEmpty) throw const FormatException('Not available for download yet: use "Import file"');
     final part = File('${pathOf(m)}.part');
     var have = part.existsSync() ? part.lengthSync() : 0;
     final client = http.Client();
@@ -142,7 +149,7 @@ class ModelManager {
   /// Offline install: copy a model file the user already has (USB, SD card…).
   Future<void> importFile(ModelInfo m, String source) async {
     final f = File(source);
-    if (f.lengthSync() != m.bytes) throw const FormatException('This file is not the expected model');
+    if (m.bytes != 0 && f.lengthSync() != m.bytes) throw const FormatException('This file is not the expected model');
     await f.copy(pathOf(m));
   }
 

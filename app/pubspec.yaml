@@ -29,6 +29,7 @@ flutter:
   assets:
     - assets/prompt_spec.json
     - assets/idioms.json
+    - assets/dict.sqlite
 
 hooks:
   user_defines:

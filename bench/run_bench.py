@@ -20,6 +20,8 @@ MODELS = {
     "hymt3-1.8b": {"file": "Hy-MT3-1.8B-Q8_0.gguf", "fmt": "hymt", "ngl": 99},
     "tgemma-4b":  {"file": "translategemma-4b-it.Q4_K_M.gguf", "fmt": "tgemma", "ngl": 99},
     "gemma4-12b": {"file": "gemma-4-12b-it-qat-q4_0.gguf", "fmt": "llm", "ngl": 99},
+    # base 7B + our Egyptian LoRA (finetune/out/lora.gguf)
+    "hymt3-7b-ft": {"file": "Hy-MT3-7B-Q4_K_M.gguf", "fmt": "hymt", "ngl": 99, "lora": "finetune/out/lora.gguf"},
 }
 
 
@@ -75,7 +77,7 @@ def run_model(key, cases):
     # Memory-capped scope so a runaway allocation can't freeze the laptop.
     cmd = ["systemd-run", "--user", "--scope", "-q", "-p", "MemoryMax=11G", "-p", "MemorySwapMax=0",
            str(SERVER), "-m", str(path), "--port", str(PORT), "-ngl", str(m["ngl"]), "-c", "4096",
-           "--jinja", "-np", "1"]
+           "--jinja", "-np", "1"] + (["--lora", str(ROOT / m["lora"])] if m.get("lora") else [])
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
     out = []
     try:

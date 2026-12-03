@@ -222,7 +222,7 @@ class _SetupPageState extends State<SetupPage> {
               ListenableBuilder(
                 listenable: widget.state,
                 builder: (context, _) => FilledButton(
-                  onPressed: widget.state.models.installed(catalog.first) || widget.state.models.installed(catalog.last)
+                  onPressed: engineModels.any(widget.state.models.installed)
                       ? widget.state.finishSetup
                       : null,
                   child: const Padding(padding: EdgeInsets.all(12), child: Text('Start translating')),

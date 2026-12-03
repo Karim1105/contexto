@@ -26,7 +26,7 @@ class _DictionaryPageState extends State<DictionaryPage> {
       return const Center(
         child: Padding(
           padding: EdgeInsets.all(24),
-          child: Text('The dictionary is not installed yet.\nOpen Settings → Dictionary to download it.',
+          child: Text('The dictionary could not be loaded.',
               textAlign: TextAlign.center),
         ),
       );

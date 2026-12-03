@@ -38,3 +38,12 @@ Manual Fast/Best toggle in settings.
 4. Android APK build + on-device test (Snapdragon 8s Gen 3).
 5. Optional fine-tune (QLoRA on Hy-MT3-1.8B) if bake-off shows weak spots (likely Egyptian).
 6. Windows build on a Windows machine + Inno Setup installer.
+
+## Open decisions
+- **Hosting the fine-tuned model** — DECIDED 2026-12-03: Hugging Face (if fine-tune wins the eval).
+  Previous notes: (~5 GB GGUF) for in-app download: likely a free Hugging Face account
+  (friend's). Until decided, the app can install it via "Import file". Discuss after fine-tune eval.
+  User suggested MEGA / Google Drive (2026-12-03). Not suitable for in-app download: MEGA needs its SDK
+  (client-side encryption) + ~5 GB/6 h free transfer cap; Drive has virus-scan interstitial + quota
+  lockouts, flaky resume. Recommended: Hugging Face; fallback GitHub Releases with split GGUF (<2 GB parts).
+  Drive is fine as an extra manual link (download → "Import file").

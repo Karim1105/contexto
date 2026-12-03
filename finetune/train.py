@@ -11,7 +11,8 @@ from peft import LoraConfig, get_peft_model
 os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 HERE = Path(__file__).parent
 BASE, OUT = HERE / "base", HERE / "out/lora"
-MAXLEN, ACCUM, LR, EPOCHS = 256, 16, 1e-4, 1
+MAXLEN, ACCUM, EPOCHS = 256, 16, 1
+LR = float(os.environ.get("LR", "1e-4"))
 LIMIT = int(sys.argv[1]) if len(sys.argv) > 1 else None  # quick smoke test: train.py 40
 
 tok = AutoTokenizer.from_pretrained(BASE)

@@ -94,12 +94,14 @@ class AppState extends ChangeNotifier {
     engineStatus = 'Loading models…';
     notifyListeners();
     final errors = <String>[];
-    for (final m in catalog) {
+    final egypt = models.byId('egypt');
+    for (final m in engineModels) {
       if (!models.installed(m)) continue;
       try {
         // Fast model stays on CPU so it can run next to the big one on the GPU.
         final gpu = m.id == 'full' ? fullOnGpu : !models.installed(models.byId('full'));
-        final e = await LocalEngine.load(m.name, models.pathOf(m), spec, gpu: gpu);
+        final e = await LocalEngine.load(m.name, models.pathOf(m), spec,
+            gpu: gpu, egyptAdapter: m.id == 'full' && models.installed(egypt) ? models.pathOf(egypt) : null);
         if (m.id == 'lite') {
           lite = e;
         } else {

@@ -19,25 +19,41 @@ abstract class TranslationEngine {
 
 /// On-device llama.cpp engine (bundled natively by llamadart — nothing to install).
 class LocalEngine extends TranslationEngine {
-  LocalEngine._(this.label, this._engine, this._spec);
+  LocalEngine._(this.label, this._engine, this._spec, this._egyptAdapter);
 
   @override
   final String label;
   final LlamaEngine _engine;
   final PromptSpec _spec;
 
-  static Future<LocalEngine> load(String label, String path, PromptSpec spec, {required bool gpu}) async {
+  /// Optional Egyptian-Arabic LoRA adapter: applied only to requests that involve
+  /// Egyptian, so every other direction runs on the untouched base model.
+  final String? _egyptAdapter;
+  bool _adapterOn = false;
+
+  static Future<LocalEngine> load(String label, String path, PromptSpec spec,
+      {required bool gpu, String? egyptAdapter}) async {
     final engine = await LlamaEngine.load(
       LlamaModel(ModelSource.path(path)),
       params: ModelParams(contextSize: 4096, gpuLayers: gpu ? ModelParams.maxGpuLayers : 0),
     );
-    return LocalEngine._(label, engine, spec);
+    return LocalEngine._(label, engine, spec, egyptAdapter);
+  }
+
+  Future<void> _routeAdapter(TranslateRequest r) async {
+    final adapter = _egyptAdapter;
+    if (adapter == null) return;
+    final want = r.src == 'ar-EG' || r.tgt == 'ar-EG';
+    if (want == _adapterOn) return;
+    want ? await _engine.setLora(adapter) : await _engine.removeLora(adapter);
+    _adapterOn = want;
   }
 
   @override
-  Stream<String> translate(TranslateRequest r, {List<String> hints = const [], String? precedingText}) {
+  Stream<String> translate(TranslateRequest r, {List<String> hints = const [], String? precedingText}) async* {
+    await _routeAdapter(r);
     final prompt = _spec.hymtPrompt(r, hints: hints, extraContext: precedingText);
-    return _engine
+    yield* _engine
         .create(
           [LlamaChatMessage.fromText(role: LlamaChatRole.user, text: prompt)],
           params: GenerationParams(

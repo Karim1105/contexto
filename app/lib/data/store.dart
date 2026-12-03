@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:sqlite3/sqlite3.dart';
@@ -75,8 +76,21 @@ class Dictionary {
   final File file;
   bool get available => _db != null;
 
+  /// Bump when assets/dict.sqlite is rebuilt so installed apps refresh their copy.
+  static const version = 2;
+
   static Future<Dictionary> open() async {
-    final f = File(p.join((await getApplicationSupportDirectory()).path, 'dict.sqlite'));
+    final dir = (await getApplicationSupportDirectory()).path;
+    final f = File(p.join(dir, 'dict.sqlite'));
+    final marker = File(p.join(dir, 'dict.version'));
+    final current = marker.existsSync() ? int.tryParse(marker.readAsStringSync()) : null;
+    if (!f.existsSync() || current != version) {
+      try {
+        final data = await rootBundle.load('assets/dict.sqlite'); // shipped inside the app: offline from day one
+        await f.writeAsBytes(data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes), flush: true);
+        await marker.writeAsString('$version');
+      } catch (_) {}
+    }
     return Dictionary._(f.existsSync() ? sqlite3.open(f.path, mode: OpenMode.readOnly) : null, f);
   }
 
@@ -85,7 +99,7 @@ class Dictionary {
     if (db == null || query.trim().isEmpty) return [];
     final rows = db.select(
         'SELECT word, lang, pos, senses FROM entries WHERE lang = ? AND tgt = ? AND norm >= ? AND norm < ? '
-        'ORDER BY length(word), word LIMIT 40',
+        'ORDER BY norm = ? DESC, freq DESC, length(word) LIMIT 40',
         [lang, targetLang, _norm(query), '${_norm(query)}￿']);
     return [
       for (final r in rows) DictEntry(r['word'], r['lang'], r['pos'], (r['senses'] as String).split('\u001f'))

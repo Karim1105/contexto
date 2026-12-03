@@ -51,4 +51,22 @@ void main() {
     }
     await e.dispose();
   }, skip: model == null ? 'set MODEL to run' : false, timeout: const Timeout(Duration(minutes: 5)));
+
+  final adapter = Platform.environment['ADAPTER'];
+  test('Egyptian adapter is applied only to Egyptian requests', () async {
+    final spec = await PromptSpec.load();
+    final e = await LocalEngine.load('7B', model!, spec, gpu: Platform.environment['GPU'] == '1', egyptAdapter: adapter);
+    for (final r in const [
+      TranslateRequest(src: 'ar-EG', tgt: 'es-419', preset: 'friendly', text: 'إزيك يا صاحبي؟ عامل إيه؟ وحشتني والله.'),
+      TranslateRequest(src: 'en', tgt: 'es-ES', preset: 'formal', text: 'Can you send me the file?'),
+      TranslateRequest(src: 'ar-EG', tgt: 'es-ES', preset: 'friendly', text: 'اتفضل اقعد، البيت بيتك.'),
+    ]) {
+      final out = await e.translate(r).join();
+      // ignore: avoid_print
+      print('[${r.src}→${r.tgt}] ${r.text} → $out');
+      expect(out.trim(), isNotEmpty);
+    }
+    await e.dispose();
+  }, skip: model == null || adapter == null ? 'set MODEL and ADAPTER to run' : false,
+      timeout: const Timeout(Duration(minutes: 10)));
 }

@@ -4,7 +4,7 @@ and Tatoeba sentence pairs (CC BY 2.0 FR). Directions: es↔en, ar↔en (MSA +
 Egyptian), es↔ar (pivoted through English glosses, labelled as such).
 Usage: python3 tools/build_dict.py"""
 import bz2, json, re, sqlite3, unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -48,7 +48,29 @@ def read_kaikki(path, label=""):
     return out
 
 
+def word_freq():
+    """Corpus frequencies (Tatoeba + the Egyptian/MSA fine-tune corpora) to rank common words first."""
+    freq = Counter()
+    for code in ("spa", "ara"):
+        with bz2.open(SRC / f"{code}_sentences.tsv.bz2", "rt", encoding="utf-8") as f:
+            for l in f:
+                parts = l.rstrip("\n").split("\t")
+                if len(parts) >= 3:
+                    freq.update(norm(parts[2]).split())
+    pool = ROOT / "finetune/data/pool.jsonl"
+    if pool.exists():
+        for l in pool.open(encoding="utf-8"):
+            r = json.loads(l)
+            freq.update(norm(r["egy"] + " " + r.get("msa", "")).split())
+    return freq
+
+
+def base_pos(pos):
+    return pos.replace("Egyptian · ", "").split(" ")[0]
+
+
 def main():
+    freq = word_freq()
     spanish = read_kaikki(SRC / "spanish.jsonl")
     arabic = read_kaikki(SRC / "arabic.jsonl") + read_kaikki(SRC / "egyptian.jsonl", "Egyptian · ")
     print("lemmas: es", len(spanish), "ar", len(arabic))
@@ -56,7 +78,7 @@ def main():
     OUT.unlink(missing_ok=True)
     db = sqlite3.connect(OUT)
     db.executescript("""
-      CREATE TABLE entries(word TEXT, norm TEXT, lang TEXT, tgt TEXT, pos TEXT, senses TEXT);
+      CREATE TABLE entries(word TEXT, norm TEXT, lang TEXT, tgt TEXT, pos TEXT, senses TEXT, freq INTEGER);
       CREATE VIRTUAL TABLE examples USING fts5(src, tgt, src_lang UNINDEXED, tgt_lang UNINDEXED,
         tokenize='unicode61 remove_diacritics 2');
     """)
@@ -64,29 +86,31 @@ def main():
     inv = {"es": defaultdict(list), "ar": defaultdict(list)}
     for lang, data in (("es", spanish), ("ar", arabic)):
         for word, pos, glosses in data:
-            rows.append((word, norm(word), lang, "en", pos, "\u001f".join(glosses)))
+            rows.append((word, norm(word), lang, "en", pos, "\u001f".join(glosses), freq[norm(word)]))
             for rank, g in enumerate(glosses):
                 for k in gloss_keys(g):
-                    inv[lang][k].append((rank, len(word), word))
+                    # common words first, then primary senses, then shorter words
+                    inv[lang][k].append((-freq[norm(word)], rank, len(word), word, base_pos(pos)))
     # English → es / ar by inverting glosses (best-ranked senses first)
     for lang in ("es", "ar"):
         for k, ws in inv[lang].items():
             seen, words = set(), []
-            for _, _, w in sorted(ws):
+            for *_, w, _p in sorted(ws):
                 if w not in seen:
                     seen.add(w); words.append(w)
-            rows.append((k, norm(k), "en", lang, "", "\u001f".join(words[:10])))
+            rows.append((k, norm(k), "en", lang, "", "\u001f".join(words[:10]), 0))
     # es ↔ ar through the English meaning of the first two senses
     for src, data, other in (("es", spanish, "ar"), ("ar", arabic, "es")):
         for word, pos, glosses in data:
             cands = []
             for g in glosses[:2]:
                 for k in gloss_keys(g):
-                    cands += [w for _, _, w in sorted(inv[other].get(k, []))[:3]]
+                    cands += [w for *_, w, p in sorted(inv[other].get(k, [])) if p == base_pos(pos)][:3]
             cands = list(dict.fromkeys(cands))[:8]
             if cands:
-                rows.append((word, norm(word), src, other, (pos + " · via English").strip(" ·"), "\u001f".join(cands)))
-    db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?)", rows)
+                rows.append((word, norm(word), src, other, (pos + " · via English").strip(" ·"), "\u001f".join(cands),
+                             freq[norm(word)]))
+    db.executemany("INSERT INTO entries VALUES (?,?,?,?,?,?,?)", rows)
     db.execute("CREATE INDEX ix ON entries(lang, tgt, norm)")
     print("entries", len(rows))
 
