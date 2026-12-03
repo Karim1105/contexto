@@ -185,9 +185,9 @@ class _SetupPageState extends State<SetupPage> {
   @override
   void initState() {
     super.initState();
-    Hardware.assess().then((h) async {
-      await widget.state.setFullOnGpu(h.recommend().fullOnGpu);
+    widget.state.hardware().then((h) {
       if (mounted) setState(() => _hw = h);
+      widget.state.setFullOnGpu(h.recommend().fullOnGpu);
     });
   }
 

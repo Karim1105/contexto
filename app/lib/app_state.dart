@@ -24,9 +24,23 @@ class AppState extends ChangeNotifier {
   static Future<AppState> create() async {
     final s = AppState._(await PromptSpec.load(), await Glossary.load(), await ModelManager.open(),
         await Store.open(), await Dictionary.open(), await SharedPreferences.getInstance());
+    if (!s.setupDone) unawaited(s.hardware()); // probe first so the setup page doesn't wait on model loads
     unawaited(s.loadEngines());
     return s;
   }
+
+  // All llama.cpp work that allocates (hardware probe, model loads) runs one at a time:
+  // overlapping loads put two models on the GPU at once, and a probe disposing its backend
+  // during a load tears down state the load is using; either crashes the native side.
+  Future<void> _llamaQueue = Future.value();
+  Future<T> _serial<T>(Future<T> Function() f) {
+    final r = _llamaQueue.then((_) => f());
+    _llamaQueue = r.then((_) {}, onError: (_) {});
+    return r;
+  }
+
+  Future<Hardware>? _hw;
+  Future<Hardware> hardware() => _hw ??= _serial(Hardware.assess);
 
   // ---------------- settings ----------------
   String get src => _prefs.getString('src') ?? 'en';
@@ -73,6 +87,7 @@ class AppState extends ChangeNotifier {
   }
 
   Future<void> setFullOnGpu(bool v) async {
+    if (v == fullOnGpu && _prefs.containsKey('fullOnGpu')) return;
     await _prefs.setBool('fullOnGpu', v);
     await loadEngines();
   }
@@ -86,8 +101,11 @@ class AppState extends ChangeNotifier {
   LocalEngine? lite, full;
   String engineStatus = 'Starting…';
 
-  Future<void> loadEngines() async {
+  Future<void> loadEngines() => _serial(_loadEngines);
+
+  Future<void> _loadEngines() async {
     for (final e in [lite, full]) {
+      e?.cancel();
       await e?.dispose();
     }
     lite = full = null;

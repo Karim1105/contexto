@@ -1,3 +1,6 @@
+import 'dart:io';
+
+import 'package:llamadart/llamadart.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'app_state.dart';
@@ -7,6 +10,10 @@ import 'ui/translate_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  // CONTEXTO_LOG=1 prints llama.cpp's log (model loads, GPU memory) for troubleshooting.
+  if (Platform.environment['CONTEXTO_LOG'] == '1') {
+    await LlamaLogging.configure(level: LlamaLogLevel.info);
+  }
   runApp(App(state: await AppState.create()));
 }
 

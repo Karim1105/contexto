@@ -76,7 +76,9 @@ class Hardware {
       try {
         probe = LlamaEngine(LlamaBackend());
         final devices = await probe.listGpuDevices(probeBackends: const [GpuBackend.vulkan]);
-        for (final d in devices) {
+        // Integrated GPUs report shared system RAM as their memory (8 GB on a Ryzen iGPU),
+        // which would outrank a real 6 GB card: only dedicated GPUs count as VRAM.
+        for (final d in devices.where((d) => d.isDiscreteGpu)) {
           final gb = d.memoryTotalBytes / 1073741824;
           if (gb > vram) (vram, gpu) = (gb, d.description.isNotEmpty ? d.description : d.name);
         }
