@@ -58,8 +58,8 @@ class Glossary {
     ]);
   }
 
-  /// Hints for every known expression found in [text]; longest match wins per entry.
-  List<String> hintsFor(String text, String src, String tgt) {
+  /// Known expressions found in [text] with their meaning in [tgt]; longest match wins per entry.
+  List<({String phrase, String meaning})> matchesFor(String text, String src, String tgt) {
     final n = ' ${normalize(text)} ';
     final srcBase = baseLang(src), tgtBase = baseLang(tgt);
     final seen = <String>{};
@@ -69,7 +69,11 @@ class Glossary {
       ..sort((a, b) => b.norm.length.compareTo(a.norm.length));
     return [
       for (final e in hits)
-        if (seen.add(e.tr[tgtBase]!)) 'translate "${e.phrase}" as "${e.tr[tgtBase]!.split(' / ').first.split(' (').first}"'
+        if (seen.add(e.tr[tgtBase]!)) (phrase: e.phrase, meaning: e.tr[tgtBase]!.split(' / ').first.split(' (').first)
     ];
   }
+
+  /// Hints for the model prompt, one per known expression in [text].
+  List<String> hintsFor(String text, String src, String tgt) =>
+      [for (final m in matchesFor(text, src, tgt)) 'translate "${m.phrase}" as "${m.meaning}"'];
 }

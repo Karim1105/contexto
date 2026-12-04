@@ -43,18 +43,27 @@ class Hardware {
 
   /// Which models to install, and whether the big one may use the GPU.
   ({List<String> models, bool fullOnGpu, String why}) recommend() {
+    final ram = ramGb.round();
     if (mobile) {
       return ramGb >= 10
-          ? (models: ['lite', 'full'], fullOnGpu: false, why: '${ramGb.round()} GB RAM: both models fit')
-          : (models: ['lite'], fullOnGpu: false, why: '${ramGb.round()} GB RAM: fast model recommended');
+          ? (models: ['lite', 'full'], fullOnGpu: false, why: '$ram GB of memory: both models fit on this phone.')
+          : (models: ['lite'], fullOnGpu: false, why: '$ram GB of memory: the Fast model is the right fit for this phone.');
     }
     if (vramGb >= 5.5) {
-      return (models: ['lite', 'full'], fullOnGpu: true, why: '$gpuName (${vramGb.round()} GB): Best runs on GPU');
+      return (
+        models: ['lite', 'full'],
+        fullOnGpu: true,
+        why: 'Your graphics card has ${vramGb.round()} GB of memory, so the Best model runs on it at full speed.'
+      );
     }
     if (ramGb >= 15) {
-      return (models: ['lite', 'full'], fullOnGpu: false, why: '${ramGb.round()} GB RAM: Best runs on CPU (slower)');
+      return (
+        models: ['lite', 'full'],
+        fullOnGpu: false,
+        why: '$ram GB of memory: the Best model runs on the processor (slower, still fully offline).'
+      );
     }
-    return (models: ['lite'], fullOnGpu: false, why: '${ramGb.round()} GB RAM: fast model recommended');
+    return (models: ['lite'], fullOnGpu: false, why: '$ram GB of memory: the Fast model is the right fit.');
   }
 
   static Future<Hardware> assess() async {

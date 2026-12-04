@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'core/spec.dart';
@@ -21,11 +22,14 @@ class AppState extends ChangeNotifier {
   final Dictionary dict;
   final SharedPreferences _prefs;
 
-  static Future<AppState> create() async {
+  /// [startEngines] false skips the hardware probe and model loads (UI tests and screenshots).
+  static Future<AppState> create({bool startEngines = true}) async {
     final s = AppState._(await PromptSpec.load(), await Glossary.load(), await ModelManager.open(),
         await Store.open(), await Dictionary.open(), await SharedPreferences.getInstance());
-    if (!s.setupDone) unawaited(s.hardware()); // probe first so the setup page doesn't wait on model loads
-    unawaited(s.loadEngines());
+    if (startEngines) {
+      if (!s.setupDone) unawaited(s.hardware()); // probe first so the setup page doesn't wait on model loads
+      unawaited(s.loadEngines());
+    }
     return s;
   }
 
@@ -41,6 +45,8 @@ class AppState extends ChangeNotifier {
 
   Future<Hardware>? _hw;
   Future<Hardware> hardware() => _hw ??= _serial(Hardware.assess);
+  @visibleForTesting
+  set hardwareForTest(Hardware h) => _hw = Future.value(h);
 
   // ---------------- settings ----------------
   String get src => _prefs.getString('src') ?? 'en';
@@ -52,6 +58,13 @@ class AppState extends ChangeNotifier {
   bool get fullOnGpu => _prefs.getBool('fullOnGpu') ?? true;
   bool get setupDone => _prefs.getBool('setupDone') ?? false;
   String context = '';
+
+  /// System / light / dark; separate notifier so changing it doesn't rebuild on every token.
+  late final themeMode = ValueNotifier(ThemeMode.values[_prefs.getInt('theme') ?? 0]);
+  void setTheme(ThemeMode m) {
+    _prefs.setInt('theme', m.index);
+    themeMode.value = m;
+  }
 
   void setLangs(String s, String t) {
     final targets = targetsFor(s);

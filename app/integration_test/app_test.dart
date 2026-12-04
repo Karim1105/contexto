@@ -101,7 +101,7 @@ void main() {
     expect(longOut, isNot(contains('anterior')), reason: 'translated the preceding-text context');
 
     // Dictionary.
-    await tester.tap(find.text('Dictionary'));
+    await tester.tap(find.byKey(const Key('nav-1')));
     await tester.pump(const Duration(milliseconds: 300));
     final search = find.byKey(const Key('dict-search'));
     for (final q in ['table', 'run', 'خ', '"', '*', '']) {
@@ -112,19 +112,16 @@ void main() {
     await tester.enterText(search, 'table');
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('mesa'), findsWidgets);
-    for (final dir in ['AR → ES', 'ES → EN', 'ES → AR']) {
-      await tester.tap(find.byKey(const Key('dict-dir')));
+    for (final dir in ['ar>es', 'es>en', 'es>ar']) {
+      await tester.tap(find.byKey(Key('dict-dir-$dir')));
       await tester.pump(const Duration(milliseconds: 500));
-      await tester.tap(find.text(dir).last);
-      await tester.pump(const Duration(milliseconds: 500));
-      final q = dir == 'AR → ES' ? 'كتاب' : 'casa';
+      final q = dir == 'ar>es' ? 'كتاب' : 'casa';
       await tester.enterText(search, q);
       await tester.pump(const Duration(milliseconds: 300));
-      final dd = tester.widget<DropdownButton<String>>(find.byKey(const Key('dict-dir')));
-      final (l, t) = (dd.value!.split('>')[0], dd.value!.split('>')[1]);
-      print('dictionary $dir: dropdown=${dd.value} direct lookup=${s.dict.lookup(q, l, t).length} '
-          'tiles=${find.byType(ListTile).evaluate().length}');
-      expect(find.byType(ListTile), findsWidgets, reason: 'no results for $dir');
+      final (l, t) = (dir.split('>')[0], dir.split('>')[1]);
+      final cards = find.byKey(const Key('dict-entry'));
+      print('dictionary $dir: direct lookup=${s.dict.lookup(q, l, t).length} cards=${cards.evaluate().length}');
+      expect(cards, findsWidgets, reason: 'no results for $dir');
       clean('dictionary $dir');
     }
     await tester.tap(find.byTooltip('Translate in context').first);
@@ -134,22 +131,22 @@ void main() {
     clean('dictionary → translate');
 
     // History.
-    await tester.tap(find.text('History'));
+    await tester.tap(find.byKey(const Key('nav-2')));
     await tester.pump(const Duration(milliseconds: 300));
-    expect(find.byType(ListTile), findsWidgets);
-    await tester.tap(find.byType(ListTile).first);
+    expect(find.byKey(const Key('history-item')), findsWidgets);
+    await tester.tap(find.byKey(const Key('history-item')).first);
     await tester.pump(const Duration(milliseconds: 300));
     await until(() => !s.busy, 'history → translate');
     clean('history');
 
     // Settings.
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byKey(const Key('nav-3')));
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Egyptian boost'), findsOneWidget);
+    expect(find.text('Egyptian boost'), findsWidgets);
     clean('settings');
     for (final m in Mode.values) {
       await s.setMode(m);
-      await tester.tap(find.text('Translate').first);
+      await tester.tap(find.byKey(const Key('nav-0')));
       await tester.pump(const Duration(milliseconds: 300));
       await translate('en', 'es-419', 'friendly', 'See you tomorrow at the usual place, ${m.name}.');
     }

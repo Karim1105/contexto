@@ -11,6 +11,13 @@ by meaning rather than word for word, fully offline on Windows, Android and Linu
 - **Optional online boost:** with a free Google Gemini key; switches back to the offline models automatically when it fails
 - **Egyptian fine-tune:** a LoRA adapter for the 7B model, applied only when Egyptian Arabic is involved
 
+## Design
+The look comes from Al-Andalus, where Arabic and Spanish lived side by side for centuries:
+- **Colours and mark:** lapis blue and saffron gold on warm paper, an eight-point star tile pattern, and a horseshoe-arch logo ("a doorway between languages").
+- **Type:** Instrument Serif for headings (Amiri for Arabic) and IBM Plex Sans Arabic for all text, so Latin and Arabic script match.
+- **Themes and layouts:** light and dark themes; a sidebar on desktop, a compact rail on tablets, and bottom navigation on phones.
+- **Previews:** `SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window (desktop light and dark, tablet, phone). `ICONS=<dir> flutter test test/icon_test.dart` renders the app icon from the same painter the app uses.
+
 ## Repository layout
 | Path | What |
 |---|---|
@@ -64,4 +71,5 @@ all other directions use the untouched base model.
 
 ## Credits and licences
 Hy-MT3 (Tencent, Apache-2.0) · llama.cpp (MIT) · llamadart (MIT) · Wiktionary via kaikki.org (CC BY-SA) ·
-Tatoeba (CC BY 2.0 FR) · ArzEn-MultiGenre (CC BY 4.0) · MADAR corpus (research licence).
+Tatoeba (CC BY 2.0 FR) · ArzEn-MultiGenre (CC BY 4.0) · MADAR corpus (research licence) ·
+IBM Plex Sans Arabic, Instrument Serif, Amiri (SIL Open Font License).
