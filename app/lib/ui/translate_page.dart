@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app_state.dart';
 import '../core/spec.dart';
+import '../core/text_tools.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -395,8 +396,8 @@ class _TranslatePageState extends State<TranslatePage> {
     final compact = MediaQuery.sizeOf(context).width < 700;
     final rtl = isRtl(s.tgt);
     final idioms = s.output.isEmpty || s.busy || s.error != null
-        ? const <({String phrase, String meaning})>[]
-        : s.glossary.matchesFor(s.input, s.src, s.tgt);
+        ? const <IdiomMatch>[]
+        : s.glossary.matchesFor(s.input, s.src, s.tgt).where((m) => !m.quiet).toList();
     final style = _textStyle(s.tgt, compact, s.preview ? b.onPanelMuted : b.onPanel);
     final quiet = TextStyle(fontSize: 14.5, height: 1.5, color: b.onPanelMuted);
 
@@ -479,7 +480,7 @@ class _TranslatePageState extends State<TranslatePage> {
                           child: Text.rich(
                             TextSpan(children: [
                               TextSpan(text: m.phrase, style: TextStyle(color: b.onPanel, fontWeight: FontWeight.w600)),
-                              const TextSpan(text: '  is an idiom here: '),
+                              TextSpan(text: m.region == null ? '  is an idiom here: ' : '  is slang from ${m.region}: '),
                               TextSpan(text: '“${m.meaning}”', style: TextStyle(color: b.onPanel)),
                             ]),
                             style: TextStyle(fontSize: 13, height: 1.5, color: b.onPanelMuted),

@@ -9,8 +9,8 @@ import '../core/spec.dart';
 abstract class TranslationEngine {
   String get label;
 
-  /// Streams the translation as text deltas.
-  Stream<String> translate(TranslateRequest r, {List<String> hints, String? precedingText});
+  /// Streams the translation as text deltas. [plain] asks for the minimal fallback prompt.
+  Stream<String> translate(TranslateRequest r, {List<String> hints, String? precedingText, bool plain = false});
 
   void cancel() {}
 
@@ -64,9 +64,10 @@ class LocalEngine extends TranslationEngine {
   }
 
   @override
-  Stream<String> translate(TranslateRequest r, {List<String> hints = const [], String? precedingText}) async* {
+  Stream<String> translate(TranslateRequest r,
+      {List<String> hints = const [], String? precedingText, bool plain = false}) async* {
     await _routeAdapter(r);
-    final prompt = _spec.hymtPrompt(r, hints: hints, extraContext: precedingText);
+    final prompt = plain ? _spec.plainPrompt(r) : _spec.hymtPrompt(r, hints: hints, extraContext: precedingText);
     yield* _engine
         .create(
           [LlamaChatMessage.fromText(role: LlamaChatRole.user, text: prompt)],
@@ -98,7 +99,8 @@ class CloudEngine extends TranslationEngine {
   String get label => 'Cloud';
 
   @override
-  Stream<String> translate(TranslateRequest r, {List<String> hints = const [], String? precedingText}) async* {
+  Stream<String> translate(TranslateRequest r,
+      {List<String> hints = const [], String? precedingText, bool plain = false}) async* {
     final ctx = precedingText == null ? '' : '\nPreceding text (for context only): $precedingText';
     final res = await http
         .post(

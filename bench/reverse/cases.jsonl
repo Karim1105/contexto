@@ -1,0 +1,45 @@
+{"id":"r01","preset":"general","text":"Estoy hecho polvo, me voy a la cama.","tgts":["en","ar","ar-EG"],"expect":"exhausted (not dust); going to bed"}
+{"id":"r02","preset":"friendly","text":"¡Qué guay! Me mola mucho tu chaqueta nueva.","tgts":["en","ar-EG"],"expect":"how cool; I really like your new jacket"}
+{"id":"r03","preset":"friendly","text":"No me tomes el pelo, ¿de verdad te han ascendido?","tgts":["en","ar-EG"],"expect":"don't pull my leg / are you kidding me; really promoted?"}
+{"id":"r04","preset":"friendly","text":"¡Qué chévere! Ahorita te paso la dirección por WhatsApp.","tgts":["en","ar-EG"],"expect":"how cool/great; I'll send you the address right away on WhatsApp"}
+{"id":"r05","preset":"friendly","text":"Está padrísimo el concierto, güey, no manches.","tgts":["en","ar-EG"],"expect":"the concert is awesome, dude, no way/seriously"}
+{"id":"r06","preset":"friendly","text":"Che, ¿vos sabés a qué hora abre el boliche?","tgts":["en","ar-EG"],"expect":"hey, do you know what time the club/disco opens?"}
+{"id":"r07","preset":"general","text":"Metí la pata en la reunión y ahora mi jefe no me habla.","tgts":["en","ar","ar-EG"],"expect":"I messed up / put my foot in it at the meeting; my boss isn't speaking to me"}
+{"id":"r08","preset":"general","text":"El piso cuesta un ojo de la cara, pero está en pleno centro.","tgts":["en","ar"],"expect":"the flat/apartment costs an arm and a leg / a fortune, but it's right in the centre"}
+{"id":"r09","preset":"friendly","text":"Ese examen fue pan comido.","tgts":["en","ar-EG"],"expect":"that exam was a piece of cake / very easy"}
+{"id":"r10","preset":"friendly","text":"Ponte las pilas, que el plazo termina el viernes.","tgts":["en","ar-EG"],"expect":"get your act together / get moving, the deadline is Friday"}
+{"id":"r11","preset":"general","text":"No hay mal que por bien no venga.","tgts":["en","ar"],"expect":"every cloud has a silver lining / رب ضارة نافعة"}
+{"id":"r12","preset":"formal","text":"Le agradecería que me enviara el contrato firmado a la mayor brevedad.","tgts":["en","ar","ar-EG"],"expect":"I would be grateful if you sent me the signed contract as soon as possible; formal (حضرتك in EG)"}
+{"id":"r13","preset":"business","text":"Estimado Sr. García: Le adjunto el presupuesto que nos solicitó. Quedamos a su disposición para cualquier consulta.","tgts":["en","ar"],"expect":"Dear Mr García, attached is the quote you requested. We remain at your disposal for any questions."}
+{"id":"r14","preset":"political","text":"El Gobierno aprobó ayer un real decreto que la oposición tachó de electoralista.","tgts":["en","ar"],"expect":"the Government approved a royal decree yesterday which the opposition branded electioneering"}
+{"id":"r15","preset":"political","text":"El Congreso rechazó la iniciativa del Ejecutivo por un estrecho margen.","tgts":["en","ar"],"expect":"Congress rejected the executive's bill/initiative by a narrow margin"}
+{"id":"r16","preset":"political","text":"La moción de censura no prosperó por falta de apoyos.","tgts":["en","ar"],"expect":"the no-confidence motion failed for lack of support"}
+{"id":"r17","preset":"medical","text":"La paciente presenta cefalea intensa y fiebre desde hace tres días.","tgts":["en","ar"],"expect":"the (female) patient has had a severe headache and fever for three days"}
+{"id":"r18","preset":"legal","text":"El arrendatario deberá abonar la fianza antes de la firma del contrato.","tgts":["en","ar"],"expect":"the tenant/lessee must pay the deposit before signing the contract"}
+{"id":"r19","preset":"technical","text":"Reinicia el router y comprueba que el cable de red esté bien conectado.","tgts":["en","ar"],"expect":"restart the router and check the network cable is properly connected"}
+{"id":"r20","preset":"general","text":"Está muy cansada; trabajó doce horas seguidas.","tgts":["en","ar","ar-EG"],"expect":"SHE is very tired; she worked twelve hours straight (feminine in Arabic)"}
+{"id":"r21","preset":"general","context":"Estamos hablando de la comida que preparó mi abuela.","text":"Está muy rico.","tgts":["en","ar-EG"],"expect":"it's delicious (not 'he is rich')"}
+{"id":"r22","preset":"general","text":"Se me olvidó la billetera en el carro.","tgts":["en","ar-EG"],"expect":"I left my wallet in the car"}
+{"id":"r23","preset":"friendly","text":"Coge el móvil y llámame cuando llegues, ¿vale?","tgts":["en","ar-EG"],"expect":"take your phone and call me when you get there, OK?"}
+{"id":"r24","preset":"general","text":"Le dije que no viniera, pero vino de todas formas.","tgts":["en","ar"],"expect":"I told him/her not to come, but he/she came anyway (I told; he came)"}
+{"id":"r25","preset":"general","text":"Me lo dio ella, no él.","tgts":["en","ar-EG"],"expect":"SHE gave it to me, not him"}
+{"id":"r26","preset":"general","text":"Llueve a cántaros; mejor quedémonos en casa.","tgts":["en","ar-EG"],"expect":"it's pouring; we'd better stay home"}
+{"id":"r27","preset":"friendly","text":"Tío, estás como una cabra.","tgts":["en","ar-EG"],"expect":"dude, you're nuts/crazy (no goat)"}
+{"id":"r28","preset":"general","text":"Mi jefa no tiene pelos en la lengua.","tgts":["en","ar"],"expect":"my (female) boss doesn't mince her words / is very outspoken"}
+{"id":"r29","preset":"general","text":"Me importa un pepino lo que digan.","tgts":["en","ar-EG"],"expect":"I couldn't care less what they say (no cucumber)"}
+{"id":"r30","preset":"friendly","text":"¿Me echas una mano con la mudanza este sábado?","tgts":["en","ar-EG"],"expect":"can you give me a hand with the move this Saturday?"}
+{"id":"r31","preset":"general","text":"Ayer fuimos a cenar a un restaurante nuevo del barrio. La comida estaba buenísima, pero el servicio dejó mucho que desear: tardaron casi una hora en traernos los platos. Aun así, creo que volveremos.","tgts":["en","ar"],"expect":"yesterday we went to dinner at a new neighbourhood restaurant; food great but service left a lot to be desired: almost an hour to bring dishes; still, I think we'll go back"}
+{"id":"r32","preset":"general","text":"El vuelo IB3456 de Iberia sale de Madrid a las 7:45 y llega a El Cairo a las 13:20.","tgts":["en","ar"],"expect":"flight IB3456 leaves Madrid 7:45, arrives Cairo 13:20 — numbers exact"}
+{"id":"r33","preset":"general","text":"Estoy embarazada y muy emocionada.","tgts":["en","ar"],"expect":"I'm pregnant (not embarrassed) and very excited (feminine speaker)"}
+{"id":"r34","preset":"general","text":"Actualmente trabajo en una librería.","tgts":["en","ar"],"expect":"currently I work in a bookshop (not 'actually', not 'library')"}
+{"id":"r35","preset":"friendly","text":"¿Qué onda? ¿Nos vemos al rato?","tgts":["en","ar-EG"],"expect":"what's up? see you in a bit?"}
+{"id":"r36","preset":"formal","text":"¿Podría indicarme dónde está la estación de tren más cercana?","tgts":["en","ar-EG"],"expect":"could you tell me where the nearest train station is? (EG: حضرتك)"}
+{"id":"r37","preset":"general","text":"Con ese comentario diste en el clavo.","tgts":["en","ar"],"expect":"you hit the nail on the head with that comment"}
+{"id":"r38","preset":"general","text":"¿No te parece que deberíamos esperar un poco más?","tgts":["en","ar"],"expect":"don't you think we should wait a little longer?"}
+{"id":"r39","preset":"general","text":"Si hubiera sabido que venías, habría preparado algo de comer.","tgts":["en","ar-EG"],"expect":"if I had known you were coming, I would have made something to eat"}
+{"id":"r40","preset":"general","text":"Se me cayó el vaso y se rompió.","tgts":["en","ar-EG"],"expect":"I dropped the glass and it broke"}
+{"id": "r41", "preset": "friendly", "text": "Es muy gracioso.", "tgts": ["ar-EG"], "expect": "دمه خفيف أوي"}
+{"id": "r42", "preset": "friendly", "text": "¿Qué tal? Te he echado de menos.", "tgts": ["ar-EG"], "expect": "إزيك؟ وحشتني"}
+{"id": "r43", "preset": "friendly", "text": "Siéntate, estás en tu casa.", "tgts": ["ar-EG"], "expect": "اتفضل اقعد، البيت بيتك"}
+{"id": "r44", "preset": "friendly", "text": "No te preocupes, no pasa nada.", "tgts": ["ar-EG", "en"], "expect": "ولا يهمك، مفيش حاجة"}
+{"id": "r45", "preset": "general", "text": "Este trabajo no vale la pena.", "tgts": ["ar-EG"], "expect": "الشغلانة دي مش جايبة همها"}

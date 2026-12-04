@@ -1,0 +1,478 @@
+{
+ "r01>en": [
+  "I'm exhausted, worn out; I'm going to bed.",
+  "I'm exhausted, worn out; I'm going to bed."
+ ],
+ "r01>ar": [
+  "أنا منهك تمامًا، راح أروح السرير.",
+  "أنا منهك تمامًا، راح أروح السرير."
+ ],
+ "r01>ar-EG": [
+  "انا منهك تمامًا، راح انام.",
+  "أنا منهك تمامًا، أنا رايح أنام."
+ ],
+ "r02>en": [
+  "How cool! I absolutely love your new jacket.",
+  "How cool! I absolutely love your new jacket."
+ ],
+ "r02>ar-EG": [
+  "رائع جدًا. أنا بحب جاكيتك الجديد.",
+  "رائع جدًا! بجد أحب الجاكيت الجديد بتاعك."
+ ],
+ "r03>en": [
+  "Don't pull my leg, you actually got promoted?",
+  "Come on, don't mess with me—did you actually get promoted?"
+ ],
+ "r03>ar-EG": [
+  "بلاش بقى، انت فعلا اترقيت؟",
+  "ماتقوليش إنك اترقيت بجد؟"
+ ],
+ "r04>en": [
+  "Awesome! I'll send you the address over on WhatsApp right now.",
+  "Awesome! I'll send you the address on WhatsApp right now."
+ ],
+ "r04>ar-EG": [
+  "يا سلام! حالا ابعتلك العنوان على واتساب.",
+  "تمام يا عم. حأبعتلك العنوان على واتساب."
+ ],
+ "r05>en": [
+  "This concert is totally awesome, man, no way.",
+  "This concert is so sick, man, no way."
+ ],
+ "r05>ar-EG": [
+  "حفلة جامدة جدا يا صاحبي",
+  "الحفلة جامدة، يا صاحبي، ما تقولش كده."
+ ],
+ "r06>en": [
+  "Hey, do you know what time the bar opens?",
+  "Hey, do you know what time the club opens?"
+ ],
+ "r06>ar-EG": [
+  "هاي يا شي، تعرف البوليكي بيفتح امتى؟",
+  "يا Che، انت عارف البوليه بيفتح امتى؟"
+ ],
+ "r07>en": [
+  "I put one's foot in it at the meeting, and now my boss isn't talking to me.",
+  "I put one's foot in it at the meeting, and now my boss won't talk to me."
+ ],
+ "r07>ar": [
+  "ارتكبت خطأً محرجًا في الاجتماع، ودلوقتي مديري مش بيكلمني.",
+  "ارتكبت خطأً محرجًا في الاجتماع، ودلوقتي مديري مش بيكلمني."
+ ],
+ "r07>ar-EG": [
+  "أنا ارتكبت خطأً محرجًا في الاجتماع ودلوقتي مديري مش بيكلمني.",
+  "ارتكب خطأً محرجًا في الاجتماع ودلوقتي مديري مش بيتكلم معايا."
+ ],
+ "r08>en": [
+  "The apartment costs an arm and a leg, but it's right in the heart of the city.",
+  "The apartment costs an arm and a leg, but it's right in the city center."
+ ],
+ "r08>ar": [
+  "الشقة تكلف ثروة، لكنها في وسط المدينة تمامًا.",
+  "الشقة تكلف ثروة، لكنها في وسط المدينة."
+ ],
+ "r09>en": [
+  "That exam was a piece of cake.",
+  "That exam was a piece of cake."
+ ],
+ "r09>ar-EG": [
+  "الامتحان ده كان سهل جدًا.",
+  "الامتحان ده كان سهل جدًا."
+ ],
+ "r10>en": [
+  "Get one's act together, the deadline's on Friday.",
+  "Get one's act together, the deadline's Friday."
+ ],
+ "r10>ar-EG": [
+  "شد حيلك، الميعاد بيخلص يوم الجمعة.",
+  "شد حيلك، الأجل بيخلص يوم الجمعة."
+ ],
+ "r11>en": [
+  "every cloud has a silver lining.",
+  "every cloud has a silver lining."
+ ],
+ "r11>ar": [
+  "رب ضارة نافعة.",
+  "رب ضارة نافعة."
+ ],
+ "r12>en": [
+  "I would be grateful if you could send me the signed contract as soon as possible.",
+  "I would be grateful if you could send me the signed contract as soon as possible."
+ ],
+ "r12>ar": [
+  "أرجو منك إرسال العقد الموقّع في أقرب وقت ممكن.",
+  "أرجو منك أن تُرسل إليّ العقد الموقّع في أقرب وقت ممكن."
+ ],
+ "r12>ar-EG": [
+  "هشكرك لو بعتلي العقد الموقع في أقرب وقت ممكن.",
+  "أرجو إنك تبعتلي العقد الموقع في أقرب وقت ممكن."
+ ],
+ "r13>en": [
+  "Dear Mr. García: Enclosed please find the budget you requested. We remain at your disposal for any inquiries.",
+  "Dear Mr. García: Enclosed please find the budget you requested. We remain at your disposal for any inquiries."
+ ],
+ "r13>ar": [
+  "أيها السيد غارسيا المحترم، أرفق لك الميزانية التي طلبتها منا. ونحن على أتم استعداد للرد على أي استفسارات من حضرتك.",
+  "عزيزي السيد غارسيا: أرفق لحضرتك الميزانية التي طلبتها منا. ونحن متاحون لخدمتك لأي استفسار."
+ ],
+ "r14>en": [
+  "The Government approved a royal decree yesterday, which the opposition characterized as electoralistic.",
+  "The Government approved yesterday a royal decree that the opposition characterized as electoralistic."
+ ],
+ "r14>ar": [
+  "وافقت الحكومة أمس على مرسوم ملكي وصفه المعارضون بأنه انتخابوي.",
+  "وافقت الحكومة أمس على مرسوم ملكي وصفه المعارضون بأنه انتخابوي."
+ ],
+ "r15>en": [
+  "Congress rejected the Executive's initiative by a narrow margin.",
+  "Congress rejected the Executive's initiative by a narrow margin."
+ ],
+ "r15>ar": [
+  "رفض الكونغرس مبادرة السلطة التنفيذية بفارق ضئيل.",
+  "رفض الكونغرس مبادرة السلطة التنفيذية بفارق ضئيل."
+ ],
+ "r16>en": [
+  "The no-confidence motion failed due to a lack of support.",
+  "The no-confidence motion failed due to a lack of support."
+ ],
+ "r16>ar": [
+  "لم تنجح اقتراح حجب الثقة بسبب نقص الدعم.",
+  "لم تنجح اقتراح حجب الثقة بسبب نقص الدعم."
+ ],
+ "r17>en": [
+  "The patient exhibits severe headache and fever for three days.",
+  "The patient exhibits severe headache and fever for three days."
+ ],
+ "r17>ar": [
+  "المريضة تعاني من صداع شديد وحمى منذ ثلاثة أيام.",
+  "تعاني المريضة من صداع شديد وحمى منذ ثلاثة أيام."
+ ],
+ "r18>en": [
+  "The tenant shall pay the security deposit prior to the execution of the lease agreement.",
+  "The tenant shall pay the security deposit prior to the execution of the contract."
+ ],
+ "r18>ar": [
+  "على المستأجر أن يدفع الكفالة قبل توقيع العقد.",
+  "يتعين على المستأجر سداد الكفالة قبل توقيع العقد."
+ ],
+ "r19>en": [
+  "Restart the router and verify that the network cable is properly connected.",
+  "Restart the router and verify that the network cable is properly connected."
+ ],
+ "r19>ar": [
+  "أعِد تشغيل الراوتر وتحقّق من أن كابل الشبكة متصل بشكل صحيح.",
+  "أعد تشغيل الراوتر وتحقق من أن كابل الشبكة متصل بشكل صحيح."
+ ],
+ "r20>en": [
+  "She's really wiped out; she worked twelve straight hours.",
+  "She's extremely tired; she worked twelve straight hours."
+ ],
+ "r20>ar": [
+  "هي متعبة جدًا؛ لقد اشتغلت اثنتي عشرة ساعة متواصلة.",
+  "هي متعبة جدًا؛ إذ إنها عملت اثنتي عشرة ساعة متواصلة."
+ ],
+ "r20>ar-EG": [
+  "مرهقة جداً، لأنها اشتغلت اثنا عشر ساعة متواصلة.",
+  "هي تعبانة جدا؛ اشتغلت اتناشر ساعة ورا بعض."
+ ],
+ "r21>en": [
+  "It's really delicious.",
+  "It's absolutely delicious."
+ ],
+ "r21>ar-EG": [
+  "هي حلوة أوي",
+  "ده اكلة حلوة جدا."
+ ],
+ "r22>en": [
+  "I forgot my wallet in the car.",
+  "I forgot my wallet in the car."
+ ],
+ "r22>ar-EG": [
+  "أنا نسيت المحفظة في العربية.",
+  "نسيت محفظتي في العربية."
+ ],
+ "r23>en": [
+  "Grab your phone and call me when you get there, okay?",
+  "Grab your phone and call me when you get there, okay?"
+ ],
+ "r23>ar-EG": [
+  "شيل الموبايل و اتصل بيا لما توصل، ماشي؟",
+  "خدي موبايلك وكلميني لما توصلي، ماشي؟"
+ ],
+ "r24>en": [
+  "I told you not to come, but you still came anyway.",
+  "I told you not to come, but you still came anyway."
+ ],
+ "r24>ar": [
+  "قلت لك ما تيجي، بس جيت على كل حال.",
+  "قلتُ لكَ إنْ لا تأتِ، لكنكَ جِئتَ على أيِّ حالٍ."
+ ],
+ "r25>en": [
+  "She gave it to me, not him.",
+  "She gave it to me, not him."
+ ],
+ "r25>ar-EG": [
+  "ديه هي اللي ادتهولي، مش هو.",
+  "هي اللي ادتهولي، مش هو."
+ ],
+ "r26>en": [
+  "It's pouring; we'd better stay home.",
+  "It's pouring; we'd better stay home."
+ ],
+ "r26>ar-EG": [
+  "مطر كتير، خلينا نقعد في البيت.",
+  "المطر بينزل زي الدش، أحسن نقعد في البيت."
+ ],
+ "r27>en": [
+  "Dude, you're totally nuts.",
+  "Dude, you're totally nuts."
+ ],
+ "r27>ar-EG": [
+  "إنت بقيت مجنون",
+  "يا ابن الكلب، انت مجنون."
+ ],
+ "r28>en": [
+  "My boss doesn't mince words.",
+  "My boss doesn't mince words."
+ ],
+ "r28>ar": [
+  "مديرتي لا تتحفظ عن قول الحقيقة.",
+  "مديرتي لا تتحفظ عن قول الحقيقة."
+ ],
+ "r29>en": [
+  "I don't give a damn what they say.",
+  "I don't give a damn what they say."
+ ],
+ "r29>ar-EG": [
+  "أنا مش فارقة معايا أوي اللي بيقولوه",
+  "مش مهتم برأي الناس."
+ ],
+ "r30>en": [
+  "Can you give me a hand with the move this Saturday?",
+  "Can you give me a hand with the move this Saturday?"
+ ],
+ "r30>ar-EG": [
+  "ممكن تساعدني في النقل يوم السبت ده؟",
+  "ممكن تساعدني في الشحن يوم السبت ده؟"
+ ],
+ "r31>en": [
+  "Yesterday we went out for dinner at a new restaurant in the neighborhood. The food was absolutely fantastic, but the service left a lot to be desired—they took almost an hour to bring us our dishes. Even so, I think we'll go back.",
+  "Yesterday we went out for dinner at a new restaurant in the neighborhood. The food was absolutely delicious, but the service left a lot to be desired—they took almost an hour to bring us our dishes. Even so, I think we'll go back."
+ ],
+ "r31>ar": [
+  "أمس رحنا نتعشى في مطعم جديد في الحي. الطعام كان لذيذًا جدًا، لكن الخدمة كانت مخيبة للآمال: استغرقوا قرابة ساعة عشان يجيبولنا الأطباق. ومع ذلك، أظن إننا هنرجع.",
+  "امبارح رحنا نتعشى في مطعم جديد في الحي. الأكل كان لذيذ جدًا، لكن الخدمة كانت مخيبة للآمال: استغرقوا قرابة ساعة عشان يجيبولنا الأطباق. ومع كده، أظن إننا هنرجع."
+ ],
+ "r32>en": [
+  "Iberia Flight IB3456 departs Madrid at 7:45 and arrives in Cairo at 13:20.",
+  "Iberia Flight IB3456 departs Madrid at 7:45 and arrives in Cairo at 13:20."
+ ],
+ "r32>ar": [
+  "رحلة IB3456 التابعة لإيبيريا تنطلق من مدريد الساعة 7:45 وتصل إلى القاهرة الساعة 13:20.",
+  "رحلة IB3456 التابعة لشركة إيبيريا تنطلق من مدريد الساعة 7:45 وتصل إلى القاهرة الساعة 13:20."
+ ],
+ "r33>en": [
+  "I'm pregnant and really excited.",
+  "I'm pregnant and really excited."
+ ],
+ "r33>ar": [
+  "أنا حامل ومتحمسة جدًا.",
+  "أنا حامل ومتحمسة جدًا."
+ ],
+ "r34>en": [
+  "I'm currently working at a bookstore.",
+  "I'm currently working at a bookstore."
+ ],
+ "r34>ar": [
+  "حاليًا بأعمل في مكتبة.",
+  "حاليًا أعمل في مكتبة."
+ ],
+ "r35>en": [
+  "What's up? See ya later?",
+  "What's up? See ya later?"
+ ],
+ "r35>ar-EG": [
+  "هو إيه الحكاية؟ هنتقابل بعدين؟",
+  "إيه الحكاية؟ أشوفك بعدين؟"
+ ],
+ "r36>en": [
+  "Could you kindly inform me of the location of the nearest train station?",
+  "Could you kindly inform me of the location of the nearest railway station?"
+ ],
+ "r36>ar-EG": [
+  "ممكن تقولي ايه موقع أقرب محطة قطار؟",
+  "ممكن تقولي فين أقرب محطة قطار؟"
+ ],
+ "r37>en": [
+  "You hit the nail on the head with that comment.",
+  "You hit the nail on the head with that comment."
+ ],
+ "r37>ar": [
+  "أصاب كبد الحقيقة بذلك التعليق.",
+  "أصاب كبد الحقيقة بذلك التعليق."
+ ],
+ "r38>en": [
+  "Don't you think we should wait a bit longer?",
+  "Don't you think we should wait a bit longer?"
+ ],
+ "r38>ar": [
+  "أَلا ترى أنه ينبغي لنا أن ننتظر قليلاً أكثر؟",
+  "أَلا ترى أنه ينبغي لنا أن ننتظر قليلًا أكثر؟"
+ ],
+ "r39>en": [
+  "If I'd known you were coming, I would've made some food.",
+  "If I'd known you were coming, I would've made some food."
+ ],
+ "r39>ar-EG": [
+  "لو كنت عارف انك جاي، كنت اعدتلك شيء تاكله.",
+  "لو كنت عرفت انك جاي، كنت جهزتلك حاجة تاكلها."
+ ],
+ "r40>en": [
+  "I dropped the glass and it broke.",
+  "I dropped the glass and it broke."
+ ],
+ "r40>ar-EG": [
+  "كاسي وقع واتكسر.",
+  "الكوباية وقعت من إيديا واتكسرت."
+ ],
+ "rt:en01": [
+  "¡Mucha suerte! Tú puedes.",
+  "Good luck! You've got this.",
+  "Good luck! You've got this."
+ ],
+ "rt:en02": [
+  "Los comentarios del ministro se consideraron un pullazo apenas disimulado contra la oposición.",
+  "The minister's remarks were regarded as a thinly veiled dig against the opposition.",
+  "The minister's remarks were regarded as a thinly veiled swipe against the opposition."
+ ],
+ "rt:en03": [
+  "Estoy llegando tarde, ¿puedes cubrirme?",
+  "I'm running late, can you step in for me?",
+  "I'm running late, can you cover for me?"
+ ],
+ "rt:en04": [
+  "Tenga a bien encontrar adjunta la factura para sus registros.",
+  "Please find the invoice attached for your records.",
+  "Please find the invoice attached for your records."
+ ],
+ "rt:en05": [
+  "Vio la orilla desde el barco.",
+  "She saw the shore from the boat.",
+  "She saw the bank from the ship."
+ ],
+ "rt:en06": [
+  "Esa peli estaba flipante, tío.",
+  "That movie was insane, dude.",
+  "That movie was insane, dude."
+ ],
+ "rt:en07": [
+  "Lamentamos informarle que su solicitud no ha sido aceptada.",
+  "We regret to inform you that your request has not been approved.",
+  "We regret to inform you that your request has not been approved."
+ ],
+ "rt:en08": [
+  "El proyecto de ley fue aprobado por el Senado, pero enfrenta una batalla cuesta arriba en la Cámara de Representantes.",
+  "The bill was approved by the Senate but faces a formidable challenge in the House of Representatives.",
+  "The bill was approved by the Senate, but it faces a formidable challenge in the House of Representatives."
+ ],
+ "rt:en09": [
+  "¿Podrías coger el ordenador y llevarme a la estación?",
+  "Could you grab the computer and take me to the station?",
+  "Could you grab the computer and take me to the station?"
+ ],
+ "rt:en10": [
+  "¿Podés agarrar la computadora y llevarme a la estación?",
+  "Can you grab the computer and take me to the station?",
+  "Can you grab the computer and take me to the station?"
+ ],
+ "rt:en11": [
+  "Llover a cántaros ahí fuera.",
+  "It's pouring like crazy out there.",
+  "It's pouring outside."
+ ],
+ "rt:en12": [
+  "Pongámonos en contacto la próxima semana para definir los detalles.",
+  "Let us contact each other next week to finalize the details.",
+  "Let us contact each other next week to finalize the details."
+ ],
+ "rt:en13": [
+  "El paciente presentó disnea aguda.",
+  "The patient presented with acute dyspnea.",
+  "The patient exhibited acute dyspnea."
+ ],
+ "rt:en14": [
+  "Tu mesa está lista.",
+  "Your table's ready.",
+  "Your table's ready."
+ ],
+ "rt:en15": [
+  "Tu tabla ya está lista.",
+  "Your table is ready.",
+  "Your table is ready."
+ ],
+ "rt:en16": [
+  "¿Podría enviarme el archivo?",
+  "Could you please send me the file?",
+  "Could you kindly forward the file to me?"
+ ],
+ "rt:en17": [
+  "¿Me mandas el archivo?",
+  "Send me the file?",
+  "Can you send me the file?"
+ ],
+ "rt:ar01": [
+  "El Gobierno ha expresado su profunda preocupación por el aumento de los actos de violencia en la región.",
+  "أعربت الحكومة عن قلقها العميق إزاء تصاعد أعمال العنف في المنطقة.",
+  "أعربت الحكومة عن قلقها العميق إزاء تصاعد أعمال العنف في المنطقة."
+ ],
+ "rt:ar02": [
+  "Nos complace invitarlo a asistir a la ceremonia de inauguración el próximo jueves.",
+  "يسرُّنا أن ندعوكم إلى حضور مراسم الافتتاح يوم الخميس القادم.",
+  "يسرنا أن ندعوكم إلى حضور مراسم الافتتاح يوم الخميس القادم."
+ ],
+ "rt:ar03": [
+  "Se están haciendo los preparativos a toda marcha para recibir a la delegación.",
+  "يجري التحضير على قدم وساق لاستقبال الوفد.",
+  "يجري التحضير على قدم وساق لاستقبال الوفد."
+ ],
+ "rt:ar04": [
+  "Con esta decisión, la empresa logró obtener dos beneficios con una sola acción.",
+  "بهذا القرار، تمكّنت الشركة من تحقيق فائدتين عبر إجراء واحد.",
+  "بهذا القرار، تمكّنت الشركة من تحقيق فائدتين بإجراء واحد."
+ ],
+ "rt:ar05": [
+  "Tras un largo debate, se levantó la sesión hasta la próxima semana.",
+  "بعد مناقشة مطولة، أُرجئت جلسة المناقشات إلى الأسبوع القادم.",
+  "بعد نقاش مطول، أُرجئت جلسة المناقشة إلى الأسبوع القادم."
+ ],
+ "rt:eg01": [
+  "¿Cómo estás? ¿Qué tal te va? Te he echado de menos.",
+  "ازيك؟ انت عامل ايه؟ وحشتني.",
+  "إزيك؟ إيه الأخبار؟ وحشتني."
+ ],
+ "rt:eg02": [
+  "No tengo tiempo hoy; mañana, si Dios quiere.",
+  "مش عندي وقت النهاردة، بكرة إن شاء الله.",
+  "مش عندي وقت النهاردة، بكرة إن شاء الله."
+ ],
+ "rt:eg03": [
+  "Este chico es muy gracioso.",
+  "الولد ده مضحك أوي.",
+  "الولد ده مضحك جدا."
+ ],
+ "rt:eg04": [
+  "¿estás de broma? No puede ser.",
+  "هههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههههه",
+  "إيه الهزار ده؟ مش معقول."
+ ],
+ "rt:eg05": [
+  "Eso no vale la pena.",
+  "دي مش هتستاهل",
+  "ده مش يستاهل."
+ ],
+ "rt:eg06": [
+  "Siéntate. Estás en tu casa.",
+  "اتفضل اقعد، إنت في بيتك.",
+  "اقعد. انت في بيتك."
+ ]
+}

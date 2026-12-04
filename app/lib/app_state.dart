@@ -24,8 +24,14 @@ class AppState extends ChangeNotifier {
 
   /// [startEngines] false skips the hardware probe and model loads (UI tests and screenshots).
   static Future<AppState> create({bool startEngines = true}) async {
-    final s = AppState._(await PromptSpec.load(), await Glossary.load(), await ModelManager.open(),
-        await Store.open(), await Dictionary.open(), await SharedPreferences.getInstance());
+    final s = AppState._(
+      await PromptSpec.load(),
+      await Glossary.load(),
+      await ModelManager.open(),
+      await Store.open(),
+      await Dictionary.open(),
+      await SharedPreferences.getInstance(),
+    );
     if (startEngines) {
       if (!s.setupDone) unawaited(s.hardware()); // probe first so the setup page doesn't wait on model loads
       unawaited(s.loadEngines());
@@ -131,8 +137,13 @@ class AppState extends ChangeNotifier {
       try {
         // Fast model stays on CPU so it can run next to the big one on the GPU.
         final gpu = m.id == 'full' ? fullOnGpu : !models.installed(models.byId('full'));
-        final e = await LocalEngine.load(m.name, models.pathOf(m), spec,
-            gpu: gpu, egyptAdapter: m.id == 'full' && models.installed(egypt) ? models.pathOf(egypt) : null);
+        final e = await LocalEngine.load(
+          m.name,
+          models.pathOf(m),
+          spec,
+          gpu: gpu,
+          egyptAdapter: m.id == 'full' && models.installed(egypt) ? models.pathOf(egypt) : null,
+        );
         if (m.id == 'lite') {
           lite = e;
         } else {
@@ -145,8 +156,8 @@ class AppState extends ChangeNotifier {
     engineStatus = errors.isNotEmpty
         ? errors.join('\n')
         : (lite == null && full == null)
-            ? (cloudEnabled ? 'Cloud only' : 'No model installed')
-            : 'Ready';
+        ? (cloudEnabled ? 'Cloud only' : 'No model installed')
+        : 'Ready';
     notifyListeners();
   }
 
@@ -252,14 +263,26 @@ class AppState extends ChangeNotifier {
       for (final s in segments) {
         final buf = StringBuffer();
         final hints = glossary.hintsFor(s, req.src, req.tgt);
-        // The 1.8B tends to translate the preceding text too, so only bigger engines get it.
-        await for (final d in e.translate(req.withText(s), hints: hints, precedingText: e == lite ? null : prev)) {
-          if (gen != _gen) return false;
-          buf.write(d);
-          _show([...done, buf.toString()].join('\n'), e.label, isPreview);
-          notifyListeners();
+        // First pass with the full prompt; if the result is clearly wrong (wrong language,
+        // prompt echoed back), one retry with Hy-MT's minimal prompt.
+        for (final plain in [false, true]) {
+          buf.clear();
+          // The 1.8B tends to translate the preceding text too, so only bigger engines get it.
+          await for (final d in e.translate(
+            req.withText(s),
+            hints: hints,
+            precedingText: e == lite ? null : prev,
+            plain: plain,
+          )) {
+            if (gen != _gen) return false;
+            buf.write(d);
+            _show([...done, buf.toString()].join('\n'), e.label, isPreview);
+            notifyListeners();
+          }
+          if (e is! LocalEngine || !looksWrong(buf.toString(), s, req.tgt)) break;
         }
-        done.add(buf.toString().trim());
+        final text = buf.toString().trim();
+        done.add(isRtl(req.tgt) ? tidyArabic(text) : text);
         prev = s.length > 300 ? s.substring(s.length - 300) : s;
       }
       _show(done.join('\n'), e.label, isPreview);

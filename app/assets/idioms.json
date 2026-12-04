@@ -1,71 +1,1461 @@
 [
- {"lang":"ar-EG","phrases":["دمه خفيف","دمها خفيف","دمك خفيف","دمهم خفيف","دمه خفيف اوي"],"tr":{"es":"es muy gracioso / tiene mucha gracia","en":"is really funny"}},
- {"lang":"ar-EG","phrases":["دمه تقيل","دمها تقيل","دمك تقيل","دمهم تقيل"],"tr":{"es":"es un pesado / cae mal","en":"is annoying / unpleasant"}},
- {"lang":"ar-EG","phrases":["مش جايب همه","مش جايبة همها","مش جايب همها","مش جايبه همها","ماتجيبش همها"],"tr":{"es":"no vale la pena / no compensa","en":"isn't worth it"}},
- {"lang":"ar-EG","phrases":["البيت بيتك","البيت بيتكم"],"tr":{"es":"estás en tu casa","en":"make yourself at home"}},
- {"lang":"ar-EG","phrases":["وحشتني","وحشتيني","وحشتوني"],"tr":{"es":"te he echado de menos / te extrañé (yo a ti)","en":"I missed you"}},
- {"lang":"ar-EG","phrases":["على عيني وراسي","من عينيا"],"tr":{"es":"con mucho gusto / encantado","en":"gladly, with pleasure"}},
- {"lang":"ar-EG","phrases":["ولا يهمك"],"tr":{"es":"no te preocupes / no pasa nada","en":"don't worry about it"}},
- {"lang":"ar-EG","phrases":["فكك منه","فكك منها","فكك"],"tr":{"es":"olvídalo / pasa de eso","en":"forget it / forget about it"}},
- {"lang":"ar-EG","phrases":["خليك في حالك","خليكي في حالك"],"tr":{"es":"no te metas / ocúpate de lo tuyo","en":"mind your own business"}},
- {"lang":"ar-EG","phrases":["مفيش فايدة"],"tr":{"es":"no hay remedio / es inútil","en":"it's hopeless"}},
- {"lang":"ar-EG","phrases":["كبر دماغك","كبري دماغك"],"tr":{"es":"no le des importancia / pasa de eso","en":"let it go / don't sweat it"}},
- {"lang":"ar-EG","phrases":["على قد الايد"],"tr":{"es":"modesto / de pocos recursos","en":"modest / of limited means"}},
- {"lang":"ar-EG","phrases":["زي الفل"],"tr":{"es":"genial / perfecto","en":"great / perfect"}},
- {"lang":"ar-EG","phrases":["مش فاضي","مش فاضية"],"tr":{"es":"no tengo tiempo / estoy ocupado","en":"I'm busy / I don't have time"}},
- {"lang":"ar-EG","phrases":["بالهنا والشفا","بالهنا و الشفا"],"tr":{"es":"¡que aproveche! / ¡buen provecho!","en":"enjoy your meal"}},
- {"lang":"ar-EG","phrases":["حمد الله على السلامة","حمدالله على السلامة"],"tr":{"es":"¡qué bien que llegaste bien! / ¡bienvenido!","en":"glad you got back safely / welcome back"}},
- {"lang":"ar-EG","phrases":["نورت","نورتي","نورتوا"],"tr":{"es":"¡qué alegría tenerte aquí! (cortesía)","en":"so glad to have you here (courtesy)"}},
- {"lang":"ar-EG","phrases":["مهدود","هلكان","هلكانة","مهدودة"],"tr":{"es":"hecho polvo / agotado","en":"exhausted, worn out"}},
- {"lang":"ar-EG","phrases":["ابو العريف"],"tr":{"es":"sabelotodo","en":"know-it-all"}},
- {"lang":"ar-EG","phrases":["يا خبر ابيض","يا نهار ابيض"],"tr":{"es":"¡madre mía! / ¡no me digas!","en":"oh my God! / no way!"}},
- {"lang":"ar-EG","phrases":["فرصة سعيدة"],"tr":{"es":"encantado de conocerte","en":"nice to meet you"}},
- {"lang":"ar-EG","phrases":["انت بتهزر","انتي بتهزري","هو انت بتهزر"],"tr":{"es":"¿estás de broma?","en":"are you kidding?"}},
- {"lang":"ar-EG","phrases":["ما ينفعش","مينفعش"],"tr":{"es":"no puede ser / no se puede","en":"that won't do / not possible"}},
- {"lang":"ar-EG","phrases":["يلا بينا"],"tr":{"es":"vámonos","en":"let's go"}},
-
- {"lang":"ar","phrases":["على قدم وساق"],"tr":{"es":"a toda marcha / a pleno ritmo","en":"in full swing"}},
- {"lang":"ar","phrases":["ضرب عصفورين بحجر واحد","ضربت عصفورين بحجر واحد","يضرب عصفورين بحجر واحد"],"tr":{"es":"matar dos pájaros de un tiro","en":"kill two birds with one stone"}},
- {"lang":"ar","phrases":["رفعت الجلسة","رفع الجلسة"],"tr":{"es":"se levantó / se aplazó la sesión","en":"the session was adjourned"}},
- {"lang":"ar","phrases":["صب الزيت على النار","يصب الزيت على النار"],"tr":{"es":"echar leña al fuego","en":"add fuel to the fire"}},
- {"lang":"ar","phrases":["بين ليلة وضحاها"],"tr":{"es":"de la noche a la mañana","en":"overnight"}},
- {"lang":"ar","phrases":["على احر من الجمر"],"tr":{"es":"en ascuas / con gran impaciencia","en":"on tenterhooks"}},
- {"lang":"ar","phrases":["غيض من فيض"],"tr":{"es":"la punta del iceberg","en":"the tip of the iceberg"}},
- {"lang":"ar","phrases":["لا ناقة له فيها ولا جمل","لا ناقة لنا فيها ولا جمل"],"tr":{"es":"no tiene nada que ver con el asunto","en":"has nothing to do with it"}},
- {"lang":"ar","phrases":["ذر الرماد في العيون"],"tr":{"es":"una cortina de humo","en":"a smokescreen"}},
- {"lang":"ar","phrases":["حبر على ورق"],"tr":{"es":"papel mojado","en":"a dead letter / only on paper"}},
- {"lang":"ar","phrases":["القشة التي قصمت ظهر البعير"],"tr":{"es":"la gota que colmó el vaso","en":"the straw that broke the camel's back"}},
- {"lang":"ar","phrases":["الكيل بمكيالين","يكيل بمكيالين"],"tr":{"es":"doble rasero","en":"double standards"}},
- {"lang":"ar","phrases":["قلبا وقالبا"],"tr":{"es":"en cuerpo y alma","en":"wholeheartedly"}},
-
- {"lang":"es","phrases":["tomar el pelo","tomó el pelo","me tomó el pelo","me tomas el pelo","tomando el pelo"],"tr":{"en":"pull someone's leg","ar":"يمزح مع / يضحك على"}},
- {"lang":"es","phrases":["dar largas","dando largas","da largas"],"tr":{"en":"stall / keep putting off","ar":"يماطل"}},
- {"lang":"es","phrases":["hecho polvo","hecha polvo","hechos polvo"],"tr":{"en":"exhausted, worn out","ar":"منهك تمامًا"}},
- {"lang":"es","phrases":["no hay mal que por bien no venga"],"tr":{"en":"every cloud has a silver lining","ar":"رب ضارة نافعة"}},
- {"lang":"es","phrases":["meter la pata","metí la pata","metió la pata"],"tr":{"en":"put one's foot in it / mess up","ar":"ارتكب خطأً محرجًا"}},
- {"lang":"es","phrases":["ponerse las pilas","ponte las pilas"],"tr":{"en":"get one's act together","ar":"شد حيلك / اجتهد"}},
- {"lang":"es","phrases":["un ojo de la cara"],"tr":{"en":"an arm and a leg (very expensive)","ar":"ثروة (غالٍ جدًا)"}},
- {"lang":"es","phrases":["estar en las nubes","está en las nubes","estoy en las nubes"],"tr":{"en":"have one's head in the clouds","ar":"سارح / شارد الذهن"}},
- {"lang":"es","phrases":["in extremis"],"tr":{"en":"at the last minute","ar":"في اللحظة الأخيرة"}},
- {"lang":"es","phrases":["qué guay","que guay"],"tr":{"en":"how cool","ar":"رائع جدًا"}},
- {"lang":"es","phrases":["tirar la casa por la ventana"],"tr":{"en":"spare no expense","ar":"لم يبخل بشيء"}},
- {"lang":"es","phrases":["a la mayor brevedad"],"tr":{"en":"as soon as possible","ar":"في أقرب وقت ممكن"}},
- {"lang":"es","phrases":["pan comido"],"tr":{"en":"a piece of cake","ar":"سهل جدًا"}},
- {"lang":"es","phrases":["dar en el clavo","diste en el clavo","dio en el clavo"],"tr":{"en":"hit the nail on the head","ar":"أصاب كبد الحقيقة"}},
-
- {"lang":"en","phrases":["break a leg"],"tr":{"es":"¡mucha suerte!","ar":"بالتوفيق"}},
- {"lang":"en","phrases":["raining cats and dogs"],"tr":{"es":"llover a cántaros","ar":"تمطر بغزارة"}},
- {"lang":"en","phrases":["piece of cake"],"tr":{"es":"pan comido","ar":"سهل جدًا"}},
- {"lang":"en","phrases":["pulling my leg","pulling your leg","pull your leg","pull my leg"],"tr":{"es":"tomar el pelo","ar":"يمزح / يضحك على"}},
- {"lang":"en","phrases":["touch base"],"tr":{"es":"ponerse en contacto / hablar","ar":"نتواصل"}},
- {"lang":"en","phrases":["hit the nail on the head"],"tr":{"es":"dar en el clavo","ar":"أصاب كبد الحقيقة"}},
- {"lang":"en","phrases":["the last straw"],"tr":{"es":"la gota que colmó el vaso","ar":"القشة التي قصمت ظهر البعير"}},
- {"lang":"en","phrases":["under the weather"],"tr":{"es":"pachucho / indispuesto","ar":"متوعك"}},
- {"lang":"en","phrases":["cost an arm and a leg","costs an arm and a leg"],"tr":{"es":"costar un ojo de la cara","ar":"يكلف ثروة"}},
- {"lang":"en","phrases":["once in a blue moon"],"tr":{"es":"muy de vez en cuando","ar":"نادرًا جدًا"}},
- {"lang":"en","phrases":["kill two birds with one stone"],"tr":{"es":"matar dos pájaros de un tiro","ar":"ضرب عصفورين بحجر واحد"}},
- {"lang":"en","phrases":["thinly veiled"],"tr":{"es":"apenas disimulado / velado","ar":"مبطّن"}},
- {"lang":"en","phrases":["uphill battle"],"tr":{"es":"una batalla cuesta arriba","ar":"معركة شاقة"}},
- {"lang":"en","phrases":["spill the beans","spilled the beans"],"tr":{"es":"irse de la lengua","ar":"أفشى السر"}},
- {"lang":"en","phrases":["beat around the bush","beating around the bush"],"tr":{"es":"andarse con rodeos","ar":"يلف ويدور"}}
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "دمه خفيف",
+   "دمها خفيف",
+   "دمك خفيف",
+   "دمهم خفيف",
+   "دمه خفيف اوي"
+  ],
+  "tr": {
+   "es": "es muy gracioso / tiene mucha gracia",
+   "en": "is really funny"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "دمه تقيل",
+   "دمها تقيل",
+   "دمك تقيل",
+   "دمهم تقيل"
+  ],
+  "tr": {
+   "es": "es un pesado / cae mal",
+   "en": "is annoying / unpleasant"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "مش جايب همه",
+   "مش جايبة همها",
+   "مش جايب همها",
+   "مش جايبه همها",
+   "ماتجيبش همها"
+  ],
+  "tr": {
+   "es": "no vale la pena / no compensa",
+   "en": "isn't worth it"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "البيت بيتك",
+   "البيت بيتكم"
+  ],
+  "tr": {
+   "es": "estás en tu casa",
+   "en": "make yourself at home"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "وحشتني",
+   "وحشتيني",
+   "وحشتوني"
+  ],
+  "tr": {
+   "es": "te he echado de menos / te extrañé (yo a ti)",
+   "en": "I missed you"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "على عيني وراسي",
+   "من عينيا"
+  ],
+  "tr": {
+   "es": "con mucho gusto / encantado",
+   "en": "gladly, with pleasure"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "ولا يهمك"
+  ],
+  "tr": {
+   "es": "no te preocupes / no pasa nada",
+   "en": "don't worry about it"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "فكك منه",
+   "فكك منها",
+   "فكك"
+  ],
+  "tr": {
+   "es": "olvídalo / pasa de eso",
+   "en": "forget it / forget about it"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "خليك في حالك",
+   "خليكي في حالك"
+  ],
+  "tr": {
+   "es": "no te metas / ocúpate de lo tuyo",
+   "en": "mind your own business"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "مفيش فايدة"
+  ],
+  "tr": {
+   "es": "no hay remedio / es inútil",
+   "en": "it's hopeless"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "كبر دماغك",
+   "كبري دماغك"
+  ],
+  "tr": {
+   "es": "no le des importancia / pasa de eso",
+   "en": "let it go / don't sweat it"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "على قد الايد"
+  ],
+  "tr": {
+   "es": "modesto / de pocos recursos",
+   "en": "modest / of limited means"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "زي الفل"
+  ],
+  "tr": {
+   "es": "genial / perfecto",
+   "en": "great / perfect"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "مش فاضي",
+   "مش فاضية"
+  ],
+  "tr": {
+   "es": "no tengo tiempo / estoy ocupado",
+   "en": "I'm busy / I don't have time"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "بالهنا والشفا",
+   "بالهنا و الشفا"
+  ],
+  "tr": {
+   "es": "¡que aproveche! / ¡buen provecho!",
+   "en": "enjoy your meal"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "حمد الله على السلامة",
+   "حمدالله على السلامة"
+  ],
+  "tr": {
+   "es": "¡qué bien que llegaste bien! / ¡bienvenido!",
+   "en": "glad you got back safely / welcome back"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "نورت",
+   "نورتي",
+   "نورتوا"
+  ],
+  "tr": {
+   "es": "¡qué alegría tenerte aquí! (cortesía)",
+   "en": "so glad to have you here (courtesy)"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "مهدود",
+   "هلكان",
+   "هلكانة",
+   "مهدودة"
+  ],
+  "tr": {
+   "es": "hecho polvo / agotado",
+   "en": "exhausted, worn out"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "ابو العريف"
+  ],
+  "tr": {
+   "es": "sabelotodo",
+   "en": "know-it-all"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "يا خبر ابيض",
+   "يا نهار ابيض"
+  ],
+  "tr": {
+   "es": "¡madre mía! / ¡no me digas!",
+   "en": "oh my God! / no way!"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "فرصة سعيدة"
+  ],
+  "tr": {
+   "es": "encantado de conocerte",
+   "en": "nice to meet you"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "انت بتهزر",
+   "انتي بتهزري",
+   "هو انت بتهزر"
+  ],
+  "tr": {
+   "es": "¿estás de broma?",
+   "en": "are you kidding?"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "ما ينفعش",
+   "مينفعش"
+  ],
+  "tr": {
+   "es": "no puede ser / no se puede",
+   "en": "that won't do / not possible"
+  }
+ },
+ {
+  "lang": "ar-EG",
+  "phrases": [
+   "يلا بينا"
+  ],
+  "tr": {
+   "es": "vámonos",
+   "en": "let's go"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "على قدم وساق"
+  ],
+  "tr": {
+   "es": "a toda marcha / a pleno ritmo",
+   "en": "in full swing"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "ضرب عصفورين بحجر واحد",
+   "ضربت عصفورين بحجر واحد",
+   "يضرب عصفورين بحجر واحد"
+  ],
+  "tr": {
+   "es": "matar dos pájaros de un tiro",
+   "en": "kill two birds with one stone"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "رفعت الجلسة",
+   "رفع الجلسة"
+  ],
+  "tr": {
+   "es": "se levantó / se aplazó la sesión",
+   "en": "the session was adjourned"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "صب الزيت على النار",
+   "يصب الزيت على النار"
+  ],
+  "tr": {
+   "es": "echar leña al fuego",
+   "en": "add fuel to the fire"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "بين ليلة وضحاها"
+  ],
+  "tr": {
+   "es": "de la noche a la mañana",
+   "en": "overnight"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "على احر من الجمر"
+  ],
+  "tr": {
+   "es": "en ascuas / con gran impaciencia",
+   "en": "on tenterhooks"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "غيض من فيض"
+  ],
+  "tr": {
+   "es": "la punta del iceberg",
+   "en": "the tip of the iceberg"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "لا ناقة له فيها ولا جمل",
+   "لا ناقة لنا فيها ولا جمل"
+  ],
+  "tr": {
+   "es": "no tiene nada que ver con el asunto",
+   "en": "has nothing to do with it"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "ذر الرماد في العيون"
+  ],
+  "tr": {
+   "es": "una cortina de humo",
+   "en": "a smokescreen"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "حبر على ورق"
+  ],
+  "tr": {
+   "es": "papel mojado",
+   "en": "a dead letter / only on paper"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "القشة التي قصمت ظهر البعير"
+  ],
+  "tr": {
+   "es": "la gota que colmó el vaso",
+   "en": "the straw that broke the camel's back"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "الكيل بمكيالين",
+   "يكيل بمكيالين"
+  ],
+  "tr": {
+   "es": "doble rasero",
+   "en": "double standards"
+  }
+ },
+ {
+  "lang": "ar",
+  "phrases": [
+   "قلبا وقالبا"
+  ],
+  "tr": {
+   "es": "en cuerpo y alma",
+   "en": "wholeheartedly"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "break a leg"
+  ],
+  "tr": {
+   "es": "¡mucha suerte!",
+   "ar": "بالتوفيق"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "raining cats and dogs"
+  ],
+  "tr": {
+   "es": "llueve a cántaros",
+   "ar": "تمطر بغزارة"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "piece of cake"
+  ],
+  "tr": {
+   "es": "pan comido",
+   "ar": "سهل جدًا"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "pulling my leg",
+   "pulling your leg",
+   "pull your leg",
+   "pull my leg"
+  ],
+  "tr": {
+   "es": "tomar el pelo",
+   "ar": "يمزح / يضحك على"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "touch base"
+  ],
+  "tr": {
+   "es": "ponerse en contacto / hablar",
+   "ar": "نتواصل"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "hit the nail on the head"
+  ],
+  "tr": {
+   "es": "dar en el clavo",
+   "ar": "أصاب كبد الحقيقة"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "the last straw"
+  ],
+  "tr": {
+   "es": "la gota que colmó el vaso",
+   "ar": "القشة التي قصمت ظهر البعير"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "under the weather"
+  ],
+  "tr": {
+   "es": "pachucho / indispuesto",
+   "ar": "متوعك"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "cost an arm and a leg",
+   "costs an arm and a leg"
+  ],
+  "tr": {
+   "es": "costar un ojo de la cara",
+   "ar": "يكلف ثروة"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "once in a blue moon"
+  ],
+  "tr": {
+   "es": "muy de vez en cuando",
+   "ar": "نادرًا جدًا"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "kill two birds with one stone"
+  ],
+  "tr": {
+   "es": "matar dos pájaros de un tiro",
+   "ar": "ضرب عصفورين بحجر واحد"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "thinly veiled"
+  ],
+  "tr": {
+   "es": "apenas disimulado / velado",
+   "ar": "مبطّن"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "uphill battle"
+  ],
+  "tr": {
+   "es": "una batalla cuesta arriba",
+   "ar": "معركة شاقة"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "spill the beans",
+   "spilled the beans"
+  ],
+  "tr": {
+   "es": "irse de la lengua",
+   "ar": "أفشى السر"
+  }
+ },
+ {
+  "lang": "en",
+  "phrases": [
+   "beat around the bush",
+   "beating around the bush"
+  ],
+  "tr": {
+   "es": "andarse con rodeos",
+   "ar": "يلف ويدور"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "tomar el pelo",
+   "tomarme el pelo",
+   "me tomó el pelo",
+   "me tomas el pelo",
+   "me tomes el pelo",
+   "me estás tomando el pelo",
+   "tomando el pelo",
+   "nos tomó el pelo"
+  ],
+  "tr": {
+   "en": "pull someone's leg",
+   "ar": "يمزح معه / يسخر منه",
+   "ar-EG": "بيهزر / بيضحك عليا"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "dar largas",
+   "dando largas",
+   "da largas",
+   "me da largas",
+   "me está dando largas"
+  ],
+  "tr": {
+   "en": "keep putting it off",
+   "ar": "يماطل",
+   "ar-EG": "بيماطل / بيأجل"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "hecho polvo",
+   "hecha polvo",
+   "hechos polvo",
+   "hechas polvo"
+  ],
+  "tr": {
+   "en": "exhausted",
+   "ar": "منهك تمامًا",
+   "ar-EG": "مهدود / هلكان"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no hay mal que por bien no venga"
+  ],
+  "tr": {
+   "en": "every cloud has a silver lining",
+   "ar": "رب ضارة نافعة",
+   "ar-EG": "يمكن فيها خير / رب ضارة نافعة"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "meter la pata",
+   "metí la pata",
+   "metió la pata",
+   "metiste la pata",
+   "metimos la pata",
+   "la cagué"
+  ],
+  "tr": {
+   "en": "mess up",
+   "ar": "ارتكب خطأً محرجًا",
+   "ar-EG": "غلط غلطة / عكّها"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "ponerse las pilas",
+   "ponte las pilas",
+   "pónganse las pilas",
+   "poneos las pilas",
+   "ponerte las pilas",
+   "me puse las pilas",
+   "hay que ponerse las pilas"
+  ],
+  "tr": {
+   "en": "get one's act together",
+   "ar": "يجتهد ويشد حيله",
+   "ar-EG": "شد حيلك"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "un ojo de la cara",
+   "un riñón"
+  ],
+  "tr": {
+   "en": "an arm and a leg",
+   "ar": "باهظ الثمن",
+   "ar-EG": "غالي موت"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "estar en las nubes",
+   "está en las nubes",
+   "estás en las nubes",
+   "estoy en las nubes",
+   "estaba en las nubes",
+   "estabas en las nubes",
+   "anda en las nubes",
+   "andas en las nubes",
+   "estar en la luna",
+   "está en la luna",
+   "estás en la luna",
+   "estoy en la luna",
+   "estaba en la luna",
+   "estabas en la luna",
+   "anda en la luna",
+   "andas en la luna"
+  ],
+  "tr": {
+   "en": "daydreaming",
+   "ar": "شارد الذهن",
+   "ar-EG": "سرحان"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "in extremis"
+  ],
+  "tr": {
+   "en": "at the last minute",
+   "ar": "في اللحظة الأخيرة",
+   "ar-EG": "في آخر لحظة"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "qué guay",
+   "que guay",
+   "muy guay",
+   "es guay"
+  ],
+  "tr": {
+   "en": "really cool",
+   "ar": "رائع",
+   "ar-EG": "جامد أوي / تحفة"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "tirar la casa por la ventana",
+   "tiraron la casa por la ventana",
+   "tiró la casa por la ventana"
+  ],
+  "tr": {
+   "en": "spare no expense",
+   "ar": "لم يبخل بشيء",
+   "ar-EG": "صرف من غير حساب"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "a la mayor brevedad"
+  ],
+  "tr": {
+   "en": "as soon as possible",
+   "ar": "في أقرب وقت ممكن",
+   "ar-EG": "في أقرب وقت"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "pan comido"
+  ],
+  "tr": {
+   "en": "a piece of cake",
+   "ar": "سهل جدًا",
+   "ar-EG": "سهل خالص"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "dar en el clavo",
+   "diste en el clavo",
+   "dio en el clavo",
+   "has dado en el clavo"
+  ],
+  "tr": {
+   "en": "hit the nail on the head",
+   "ar": "أصاب كبد الحقيقة",
+   "ar-EG": "جبتها صح"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "me mola",
+   "me molan",
+   "mola mucho",
+   "mola",
+   "te mola"
+  ],
+  "tr": {
+   "en": "really like it",
+   "ar": "يعجبني كثيرًا",
+   "ar-EG": "عاجبني أوي"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "como una cabra"
+  ],
+  "tr": {
+   "en": "crazy",
+   "ar": "مجنون",
+   "ar-EG": "مجنون / اتجنن"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "llover a cántaros",
+   "llueve a cántaros",
+   "lloviendo a cántaros",
+   "llovía a cántaros"
+  ],
+  "tr": {
+   "en": "pouring",
+   "ar": "تمطر بغزارة",
+   "ar-EG": "الدنيا بتمطر جامد"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no tener pelos en la lengua",
+   "no tiene pelos en la lengua",
+   "no tengo pelos en la lengua",
+   "no tienes pelos en la lengua"
+  ],
+  "tr": {
+   "en": "not mince one's words",
+   "ar": "صريح جدًا لا يجامل",
+   "ar-EG": "صريح وما بيجاملش"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "me importa un pepino",
+   "me importa un bledo",
+   "me importa un comino",
+   "me importa un pimiento",
+   "me importa un rábano"
+  ],
+  "tr": {
+   "en": "couldn't care less",
+   "ar": "لا يهمني إطلاقًا",
+   "ar-EG": "مش فارق معايا خالص"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "echar una mano",
+   "echas una mano",
+   "échame una mano",
+   "echarme una mano",
+   "te echo una mano",
+   "me echó una mano"
+  ],
+  "tr": {
+   "en": "give a hand",
+   "ar": "يساعد",
+   "ar-EG": "يساعد / يديك إيد"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "dejar mucho que desear",
+   "deja mucho que desear",
+   "dejó mucho que desear",
+   "dejaba mucho que desear"
+  ],
+  "tr": {
+   "en": "leave a lot to be desired",
+   "ar": "دون المستوى المطلوب",
+   "ar-EG": "مش على المستوى"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "hasta las narices",
+   "hasta el gorro",
+   "harto de"
+  ],
+  "tr": {
+   "en": "fed up",
+   "ar": "سئم / ضاق ذرعًا",
+   "ar-EG": "زهقان / طهقان"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no pasa nada"
+  ],
+  "tr": {
+   "en": "it's fine",
+   "ar": "لا بأس",
+   "ar-EG": "مفيش مشكلة"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "qué onda"
+  ],
+  "tr": {
+   "en": "what's up",
+   "ar": "ما الأخبار؟",
+   "ar-EG": "إيه الأخبار؟"
+  },
+  "region": "Mexico"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no manches",
+   "no mames"
+  ],
+  "tr": {
+   "en": "no way, seriously?",
+   "ar": "لا يُعقل!",
+   "ar-EG": "بجد؟! / يا نهار أبيض"
+  },
+  "region": "Mexico"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "padrísimo",
+   "padrísima",
+   "qué padre",
+   "está padre",
+   "muy padre"
+  ],
+  "tr": {
+   "en": "awesome",
+   "ar": "رائع جدًا",
+   "ar-EG": "جامد أوي"
+  },
+  "region": "Mexico"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "chévere",
+   "qué chévere",
+   "bien chévere"
+  ],
+  "tr": {
+   "en": "great",
+   "ar": "رائع",
+   "ar-EG": "حلو أوي / جامد"
+  },
+  "region": "Latin America"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "güey",
+   "wey",
+   "guey"
+  ],
+  "tr": {
+   "en": "dude",
+   "ar": "يا صاحبي",
+   "ar-EG": "يا عم / يا صاحبي"
+  },
+  "region": "Mexico"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "boliche"
+  ],
+  "tr": {
+   "en": "nightclub",
+   "ar": "ملهى ليلي",
+   "ar-EG": "الديسكو"
+  },
+  "region": "Argentina"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "ahorita"
+  ],
+  "tr": {
+   "en": "right now / in a moment",
+   "ar": "حالًا",
+   "ar-EG": "دلوقتي / كمان شوية"
+  },
+  "region": "Latin America"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "al rato"
+  ],
+  "tr": {
+   "en": "in a bit / later",
+   "ar": "بعد قليل",
+   "ar-EG": "كمان شوية"
+  },
+  "region": "Mexico"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "chamba",
+   "chambear",
+   "chambeando"
+  ],
+  "tr": {
+   "en": "work / job",
+   "ar": "عمل",
+   "ar-EG": "شغل"
+  },
+  "region": "Latin America"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "curro",
+   "currar",
+   "currando",
+   "curré"
+  ],
+  "tr": {
+   "en": "work / job",
+   "ar": "عمل",
+   "ar-EG": "شغل"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no tengo plata",
+   "mucha plata",
+   "sin plata"
+  ],
+  "tr": {
+   "en": "money",
+   "ar": "المال",
+   "ar-EG": "فلوس"
+  },
+  "region": "Latin America"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no tengo pasta",
+   "mucha pasta",
+   "una pasta",
+   "sin pasta"
+  ],
+  "tr": {
+   "en": "money",
+   "ar": "المال",
+   "ar-EG": "فلوس"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "de coña",
+   "es coña",
+   "ni de coña"
+  ],
+  "tr": {
+   "en": "kidding",
+   "ar": "يمزح",
+   "ar-EG": "بيهزر"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "estoy flipando",
+   "flipo",
+   "flipé",
+   "flipas"
+  ],
+  "tr": {
+   "en": "I can't believe it",
+   "ar": "أنا مذهول",
+   "ar-EG": "مش مصدق"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "flipante"
+  ],
+  "tr": {
+   "en": "amazing",
+   "ar": "مذهل",
+   "ar-EG": "تحفة / جامد"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "qué fuerte"
+  ],
+  "tr": {
+   "en": "wow, that's crazy",
+   "ar": "يا للهول",
+   "ar-EG": "يا نهار أبيض"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "ojo con"
+  ],
+  "tr": {
+   "en": "be careful with",
+   "ar": "انتبه إلى",
+   "ar-EG": "خلي بالك من"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "mala leche"
+  ],
+  "tr": {
+   "en": "bad temper / spite",
+   "ar": "سوء نية",
+   "ar-EG": "نية وحشة / خلقه ضيق"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "buena onda"
+  ],
+  "tr": {
+   "en": "nice, easygoing",
+   "ar": "لطيف",
+   "ar-EG": "جدع / دمه خفيف"
+  },
+  "region": "Latin America"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "de puta madre"
+  ],
+  "tr": {
+   "en": "awesome",
+   "ar": "رائع جدًا",
+   "ar-EG": "جامد جدًا"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "me cae bien",
+   "me caes bien",
+   "le cae bien",
+   "me caen bien"
+  ],
+  "tr": {
+   "en": "like (a person)",
+   "ar": "يرتاح إليه",
+   "ar-EG": "مرتاحله / بحبه"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "me cae mal",
+   "me caes mal",
+   "le cae mal",
+   "me caen mal",
+   "me cae fatal"
+  ],
+  "tr": {
+   "en": "not like (a person)",
+   "ar": "لا يرتاح إليه",
+   "ar-EG": "مش مرتاحله / دمه تقيل"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "me da igual",
+   "da igual",
+   "te da igual",
+   "le da igual"
+  ],
+  "tr": {
+   "en": "don't mind / it's all the same",
+   "ar": "لا يهمني",
+   "ar-EG": "مش فارقة معايا"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "ir al grano",
+   "vamos al grano",
+   "ve al grano",
+   "al grano"
+  ],
+  "tr": {
+   "en": "get to the point",
+   "ar": "الدخول في صلب الموضوع",
+   "ar-EG": "ندخل في الموضوع على طول"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no pegué ojo",
+   "no pegar ojo",
+   "no pegó ojo",
+   "sin pegar ojo"
+  ],
+  "tr": {
+   "en": "not sleep a wink",
+   "ar": "لم يغمض له جفن",
+   "ar-EG": "ماعرفتش أنام خالص"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "qué rollo",
+   "es un rollo",
+   "menudo rollo"
+  ],
+  "tr": {
+   "en": "what a drag",
+   "ar": "ممل جدًا",
+   "ar-EG": "رخمة / مملة"
+  },
+  "region": "Spain"
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "buen provecho"
+  ],
+  "tr": {
+   "en": "enjoy your meal",
+   "ar": "بالهناء والشفاء",
+   "ar-EG": "بالهنا والشفا"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "ni loco",
+   "ni de broma",
+   "ni en sueños"
+  ],
+  "tr": {
+   "en": "no way",
+   "ar": "مستحيل",
+   "ar-EG": "مستحيل / ولا في الأحلام"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "electoralista",
+   "electoralistas"
+  ],
+  "tr": {
+   "en": "electioneering",
+   "ar": "ذو أهداف انتخابية",
+   "ar-EG": "عشان الانتخابات"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "moción de censura"
+  ],
+  "tr": {
+   "en": "no-confidence motion",
+   "ar": "اقتراح بحجب الثقة",
+   "ar-EG": "اقتراح بسحب الثقة"
+  }
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "es muy gracioso",
+   "es muy graciosa",
+   "es gracioso",
+   "es graciosa",
+   "es tan gracioso",
+   "es tan graciosa",
+   "son muy graciosos",
+   "eres muy gracioso",
+   "eres muy graciosa"
+  ],
+  "tr": {
+   "ar-EG": "دمه خفيف"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "es un pesado",
+   "es una pesada",
+   "es muy pesado",
+   "es muy pesada",
+   "qué pesado",
+   "qué pesada"
+  ],
+  "tr": {
+   "ar-EG": "دمه تقيل"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "te he echado de menos",
+   "te echo de menos",
+   "te eché de menos",
+   "te extraño",
+   "te extrañé",
+   "te he extrañado"
+  ],
+  "tr": {
+   "ar-EG": "وحشتني"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "estás en tu casa",
+   "está en su casa",
+   "como en tu casa"
+  ],
+  "tr": {
+   "ar-EG": "البيت بيتك"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "encantado de conocerte",
+   "encantada de conocerte",
+   "mucho gusto",
+   "encantado de conocerle",
+   "encantada de conocerle"
+  ],
+  "tr": {
+   "ar-EG": "فرصة سعيدة"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no te preocupes",
+   "no se preocupe"
+  ],
+  "tr": {
+   "ar-EG": "ولا يهمك"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "estás de broma",
+   "me estás tomando el pelo"
+  ],
+  "tr": {
+   "ar-EG": "انت بتهزر"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no vale la pena",
+   "no merece la pena"
+  ],
+  "tr": {
+   "ar-EG": "مش جايب همه"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no tengo tiempo"
+  ],
+  "tr": {
+   "ar-EG": "مش فاضي"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "con mucho gusto"
+  ],
+  "tr": {
+   "ar-EG": "على عيني وراسي"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "no hay remedio",
+   "no tiene remedio"
+  ],
+  "tr": {
+   "ar-EG": "مفيش فايدة"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "vámonos",
+   "vamos ya"
+  ],
+  "tr": {
+   "ar-EG": "يلا بينا"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "bienvenido de vuelta",
+   "qué bien que llegaste"
+  ],
+  "tr": {
+   "ar-EG": "حمد الله على السلامة"
+  },
+  "quiet": true
+ },
+ {
+  "lang": "es",
+  "phrases": [
+   "si dios quiere",
+   "dios mediante",
+   "ojalá que sí"
+  ],
+  "tr": {
+   "ar-EG": "إن شاء الله",
+   "ar": "إن شاء الله"
+  },
+  "quiet": true
+ }
 ]

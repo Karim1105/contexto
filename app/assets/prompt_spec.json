@@ -27,8 +27,15 @@
   "technical": "clear technical language; keep product names, code and units unchanged"
  },
  "core": "Never add greetings, names or forms of address that are not in the source. If the source speaks to someone, treat it as one person (tu or usted per the style) unless it is clearly several. Keep who-does-what-to-whom exactly as in the source. Translate the meaning, not word by word: replace idioms and slang with the natural equivalent in the target language, keep names and numbers unchanged, and output ONLY the translation.",
- "hymt_temp": 0.7,
- "hymt_top_p": 0.6,
- "hymt_top_k": 20,
- "repeat_penalty": 1.05
+ "hymt_temp": 0.0,
+ "hymt_top_p": 1.0,
+ "hymt_top_k": 1,
+ "repeat_penalty": 1.05,
+ "src_es": "Spanish (from Spain or Latin America)",
+ "core_from_es": "Spanish usually drops subject pronouns: work out who does what from the verb endings and pronouns (le/lo/la = him, her or it; usted = formal you) and keep person, number and gender exactly as in the source. Keep the tone: never make it ruder or more vulgar than the source. Never add greetings, names or forms of address that are not in the source. Translate the meaning, not word by word: replace Spanish idioms and slang from Spain or Latin America with a natural equivalent, keep names and numbers unchanged, and output ONLY the translation.",
+ "target_note": {
+  "en": "Use neutral English that reads naturally in both the US and the UK.",
+  "ar": "Write Modern Standard Arabic only, with no dialect words."
+ },
+ "_comment": "core is the into-Spanish instruction and is also used for Egyptian targets, because the Egyptian adapter was trained on it; core_from_es + target_note are for Spanish into English / MSA. Decoding is greedy (temp 0, top_k 1): the same sentence always gets the same translation."
 }
