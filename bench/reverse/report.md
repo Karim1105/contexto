@@ -690,3 +690,25 @@ after: No vale la pena. → مش جايب همه.
 before: Siéntate. Estás en tu casa. → اتفضل اقعد، إنت في بيتك.  
 after: Siéntate. Estás en tu casa. → اقعد. البيت بيتك.
 
+
+## Distilled Fast model (1.8B), 2026-12-04
+
+`finetune/lite/run_lite.sh`: Gemma 4 12B wrote 3,655 natural source sentences (Spanish from 9 regions,
+US/UK English, MSA; 10 registers). The 7B (+ Egyptian adapter) translated 12,255 requests with the app's
+exact prompts; 12,163 passed the output checks, 11 more were dropped for adding profanity. LoRA r=32 on
+the bf16 1.8B, one epoch (760 steps, 55 min, 4 GB VRAM), merged, Q8_0 (same size as stock).
+Results: `results/lite_final.json` (stock) vs `results/liteft_final.json` (distilled), same prompts.
+
+Of 118 outputs, 11 are identical. Of the rest, about 30 are clearly better and about 12 worse.
+
+Fixed: r06 en answered in Spanish → "Hey, you know what time the nightclub opens?"; r20 ar-EG "you"
+for "she" → هي تعبانة; r13 dropped "Dear Mr. García" → kept; r27 "a complete freak" → "totally crazy";
+r28 "Her boss is blunt" → "My boss doesn't mince their words"; r08/r11 literal idioms → "an arm and a
+leg", "every cloud has a silver lining"; r22 wallet→bag fixed; r45, r42, rt:eg03/05/06 now idiomatic Egyptian.
+
+Worse: r14 ar "the opposition praised it" (source: branded it electioneering); r21 ar-EG leaked the
+background note into the translation; r36 ar-EG "محطة قطرية"; r41 ar-EG "ده حلو أوي" for "es muy
+gracioso"; r05 dropped "no manches"; rt:ar04 forward leg invented "dos pájaros con una sola piedra".
+
+Export gotcha: llama.cpp's HunYuan converter writes eos_token_id = 3, so the model never stops;
+`export_lite.py` now resets it to 120020 from config.json.

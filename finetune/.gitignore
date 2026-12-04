@@ -2,3 +2,5 @@ base/
 data/
 out/
 .venv/
+base-1.8b/
+__pycache__/

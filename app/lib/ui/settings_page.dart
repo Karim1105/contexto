@@ -96,7 +96,7 @@ class _ModelsSectionState extends State<ModelsSection> {
           padding: const EdgeInsets.only(top: 8, left: 2),
           child: Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error, fontSize: 13)),
         ),
-      if (_error == null && catalog.any((m) => m.url.isEmpty && !mm.installed(m)))
+      if (_error == null && catalog.any((m) => m.id == 'egypt' && !mm.downloadable(m) && !mm.installed(m)))
         Padding(
           padding: const EdgeInsets.only(top: 8, left: 2),
           child: Text('The Egyptian add-on is not online yet. Use Import file if you have it.',
@@ -149,7 +149,7 @@ class _ModelsSectionState extends State<ModelsSection> {
         TextButton(onPressed: () => _import(m), child: const Text('Import file')),
         const SizedBox(width: 4),
         FilledButton(
-          onPressed: m.url.isEmpty ? null : () => _download(m),
+          onPressed: mm.downloadable(m) ? () => _download(m) : null,
           style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11)),
           child: const Text('Download'),
         ),

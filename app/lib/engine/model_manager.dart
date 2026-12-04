@@ -9,18 +9,26 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 class ModelInfo {
-  const ModelInfo(this.id, this.name, this.blurb, this.file, this.url, this.bytes, this.sha256);
+  const ModelInfo(this.id, this.name, this.blurb, this.file, this.url, this.bytes, this.sha256, {this.stock});
 
   final String id, name, blurb, file, url, sha256;
   final int bytes;
+
+  /// The untouched upstream model, used while our fine-tune of it is not installed and has no
+  /// download URL yet, so a fresh install can always get a working engine.
+  final ModelInfo? stock;
 
   String get sizeLabel => bytes < 1e9 ? '${(bytes / 1e6).round()} MB' : '${(bytes / 1e9).toStringAsFixed(1)} GB';
 }
 
 const catalog = [
-  ModelInfo('lite', 'Fast (1.8B)', 'Small and quick. Runs on any laptop and most phones', 'Hy-MT3-1.8B-Q8_0.gguf',
-      'https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/main/Hy-MT3-1.8B-Q8_0.gguf', 1908528448,
-      '03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8'),
+  // Our distilled 1.8B (finetune/lite/): trained on the 7B's translations, same size as the stock one.
+  // URL stays empty until tools/upload_hf.sh puts it on Hugging Face; until then the stock 1.8B is used.
+  ModelInfo('lite', 'Fast (1.8B)', 'Small and quick. Runs on any laptop and most phones', 'Hy-MT3-1.8B-contexto-Q8_0.gguf',
+      '', 1908528352, '8a50d77cf799cf75586782576566b998902e3ae7ca194972ba721cdeafa9ce88',
+      stock: ModelInfo('lite', 'Fast (1.8B)', '', 'Hy-MT3-1.8B-Q8_0.gguf',
+          'https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/main/Hy-MT3-1.8B-Q8_0.gguf', 1908528448,
+          '03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8')),
   ModelInfo('full', 'Best (7B)', 'The best translations. Needs a graphics card, 16 GB of memory, or a flagship phone',
       'Hy-MT3-7B-Q4_K_M.gguf', 'https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/main/Hy-MT3-7B-Q4_K_M.gguf',
       5145531232, 'e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9'),
@@ -111,19 +119,31 @@ class ModelManager {
     return ModelManager._(d);
   }
 
-  String pathOf(ModelInfo m) => p.join(dir.path, m.file);
-
-  bool installed(ModelInfo m) {
-    final f = File(pathOf(m));
+  bool _ok(ModelInfo m) {
+    final f = File(p.join(dir.path, m.file));
     return f.existsSync() && (m.bytes == 0 || f.lengthSync() == m.bytes);
   }
+
+  /// The file that actually stands for [m]: our fine-tune when it is installed or downloadable,
+  /// otherwise the stock model it was made from.
+  ModelInfo _eff(ModelInfo m) {
+    final s = m.stock;
+    return s == null || _ok(m) || (m.url.isNotEmpty && !_ok(s)) ? m : s;
+  }
+
+  String pathOf(ModelInfo m) => p.join(dir.path, _eff(m).file);
+
+  bool installed(ModelInfo m) => _ok(_eff(m));
+
+  bool downloadable(ModelInfo m) => _eff(m).url.isNotEmpty;
 
   ModelInfo byId(String id) => catalog.firstWhere((m) => m.id == id);
 
   /// Resumable download with progress (0..1) and SHA-256 verification.
   Future<void> download(ModelInfo m, void Function(double) onProgress, {bool Function()? cancelled}) async {
+    m = _eff(m);
     if (m.url.isEmpty) throw const FormatException('Not available for download yet: use "Import file"');
-    final part = File('${pathOf(m)}.part');
+    final part = File('${p.join(dir.path, m.file)}.part');
     var have = part.existsSync() ? part.lengthSync() : 0;
     final client = http.Client();
     try {
@@ -156,19 +176,24 @@ class ModelManager {
       await part.delete();
       throw const FormatException('Download corrupted (checksum mismatch) — please retry');
     }
-    await part.rename(pathOf(m));
+    await part.rename(p.join(dir.path, m.file));
   }
 
   /// Offline install: copy a model file the user already has (USB, SD card…).
+  /// Either our fine-tune or the stock model it replaces is accepted, told apart by size.
   Future<void> importFile(ModelInfo m, String source) async {
     final f = File(source);
-    if (m.bytes != 0 && f.lengthSync() != m.bytes) throw const FormatException('This file is not the expected model');
-    await f.copy(pathOf(m));
+    final size = f.lengthSync();
+    final target = [m, ?m.stock].where((c) => c.bytes == 0 || c.bytes == size).firstOrNull;
+    if (target == null) throw const FormatException('This file is not the expected model');
+    await f.copy(p.join(dir.path, target.file));
   }
 
   Future<void> remove(ModelInfo m) async {
-    for (final f in [File(pathOf(m)), File('${pathOf(m)}.part')]) {
-      if (f.existsSync()) await f.delete();
+    for (final c in [m, ?m.stock]) {
+      for (final f in [File(p.join(dir.path, c.file)), File('${p.join(dir.path, c.file)}.part')]) {
+        if (f.existsSync()) await f.delete();
+      }
     }
   }
 }

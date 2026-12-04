@@ -14,7 +14,8 @@ OUT = HERE / "results"
 PORT = 8091
 import os
 LITE = os.environ.get("LITE") == "1"
-MODEL = "Hy-MT3-1.8B-Q8_0.gguf" if LITE else "Hy-MT3-7B-Q4_K_M.gguf"
+MODEL = os.environ.get("LITE_MODEL", "Hy-MT3-1.8B-Q8_0.gguf") if LITE else "Hy-MT3-7B-Q4_K_M.gguf"
+TAG = os.environ.get("TAG", "lite_" if LITE else "")
 SPEC = json.loads((ROOT / "app/assets/prompt_spec.json").read_text())
 IDIOMS = json.loads((ROOT / "app/assets/idioms.json").read_text())
 LANG, SHORT, PRESET, CORE = SPEC["lang"], SPEC["lang_short"], SPEC["preset"], SPEC["core"]
@@ -147,7 +148,7 @@ def main(names):
     OUT.mkdir(exist_ok=True)
     log = open(OUT / "server.log", "w")
     cmd = ["systemd-run", "--user", "--scope", "-q", "-p", "MemoryMax=11G", "-p", "MemorySwapMax=0",
-           str(ROOT / "tools/llama/llama-server"), "-m", str(ROOT / "models" / MODEL),
+           str(ROOT / "tools/llama/llama-server"), "-m", str(ROOT / "models" / MODEL) if "/" not in MODEL else MODEL,
            "--port", str(PORT), "-ngl", "99", "-c", "4096", "--jinja", "-np", "1",
            ] + ([] if LITE else ["--lora", str(ROOT / "finetune/out/egypt-lora-v2.gguf"), "--lora-init-without-apply"])
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
@@ -168,7 +169,7 @@ def main(names):
                 fw = gen(cfg, c, 1)
                 back = dict(c, src="es", tgt=c["src"], text=fw, context=c.get("context"))
                 res[f"rt:{c['id']}"] = [fw] + [gen(cfg, back, s) for s in seeds]
-            (OUT / f"{'lite_' if LITE else ''}{name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+            (OUT / f"{TAG}{name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
             print(f"{name}: {len(res)} items in {time.time()-t0:.0f}s", flush=True)
     finally:
         proc.terminate(); proc.wait(timeout=30)

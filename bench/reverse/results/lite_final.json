@@ -251,13 +251,31 @@
  "r40>ar-EG": [
   "الكوب وقع واتكسر."
  ],
+ "r41>ar-EG": [
+  "دمه خفيف جدًا!"
+ ],
+ "r42>ar-EG": [
+  "أهو؟ وحشتني أوي!"
+ ],
+ "r43>ar-EG": [
+  "اقعد، إنت في بيتك."
+ ],
+ "r44>ar-EG": [
+  "ولا يهمك، مفيش مشكلة"
+ ],
+ "r44>en": [
+  "Don't worry, it's totally fine."
+ ],
+ "r45>ar-EG": [
+  "دي الشغلانة مش مستاهلة."
+ ],
  "rt:en01": [
   "¡Mucha suerte! ¡Tú puedes hacerlo.",
   "Good luck! You can do it."
  ],
  "rt:en02": [
-  "Las declaraciones del ministro fueron interpretadas como un ataque veladamente dirigido contra la oposición.",
-  "The minister's statements were interpreted as a covert attack directed at the opposition."
+  "Las declaraciones del ministro fueron interpretadas como un ataque velado apenas disimulado contra la oposición.",
+  "The minister's statements were interpreted as a covert, barely concealed attack against the opposition."
  ],
  "rt:en03": [
   "Estoy llegando tarde, ¿puedes cubrirme?",
@@ -272,7 +290,7 @@
   "She watched the shore from the ship."
  ],
  "rt:en06": [
-  "Ese peli fue genial, bro.",
+  "Ese cine fue genial, bro.",
   "That movie was awesome, bro."
  ],
  "rt:en07": [
@@ -341,23 +359,23 @@
  ],
  "rt:eg01": [
   "¿Cómo estás, amigo? ¿Qué tal? Te he echado de menos.",
-  "يا صاحبي، إيه الأخبار؟ كويس؟ نسيتك أوي!"
+  "يا صاحبي، إيه الأخبار؟ عامل إيه؟ وحشتني أوي!"
  ],
  "rt:eg02": [
   "No tengo tiempo hoy, mañana será si Dios quiere.",
-  "مش عندي وقت النهارده، بكره ييجي بكره لو ربنا يخليه."
+  "مش فاضي النهارده، بكره ييجي بكره لو ربنا يخليه."
  ],
  "rt:eg03": [
   "El chiste es muy gracioso.",
-  "النكتة حلوة أوي!"
+  "النكتة دي حلوة جدًا."
  ],
  "rt:eg04": [
   "¿Estás de broma? ¡Eso no puede ser!",
-  "يا خرا! ده مش ممكن يبقى حقيقي!"
+  "انت بتهزر؟ ده مستحيل!"
  ],
  "rt:eg05": [
   "Ese trabajo no vale la pena.",
-  "الشغل ده مش قيمته يا عم."
+  "الشغل ده مش قابل للاستحسان."
  ],
  "rt:eg06": [
   "Dime, siéntate, tu casa es tuya.",
