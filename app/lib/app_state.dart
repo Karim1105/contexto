@@ -158,6 +158,7 @@ class AppState extends ChangeNotifier {
   String outputEngine = '';
   bool busy = false;
   bool preview = false; // output is a fast draft that the Best model will replace
+  Duration? took; // time to the final result; zero when it came from the cache
   String? error;
   int _gen = 0;
   Timer? _debounce;
@@ -181,8 +182,10 @@ class AppState extends ChangeNotifier {
     _debounce?.cancel();
     final text = input.trim();
     final gen = ++_gen;
+    final sw = Stopwatch()..start();
     _running?.cancel();
     error = null;
+    took = null;
     if (text.isEmpty) {
       output = '';
       busy = false;
@@ -195,7 +198,9 @@ class AppState extends ChangeNotifier {
       output = hit;
       outputEngine = 'cached';
       preview = false;
+      took = Duration.zero;
       busy = false;
+      store.addHistory(src, tgt, preset, text, hit); // re-translating something still belongs in history
       notifyListeners();
       return;
     }
@@ -223,6 +228,7 @@ class AppState extends ChangeNotifier {
     }
     if (gen != _gen) return;
     busy = false;
+    if (output.isNotEmpty && error == null) took = sw.elapsed;
     if (output.isNotEmpty && error == null) {
       store.addHistory(src, tgt, preset, text, output);
       if (!preview) store.putCache(req.cacheKey, output, outputEngine);

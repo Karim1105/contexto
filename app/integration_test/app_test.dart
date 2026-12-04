@@ -142,7 +142,7 @@ void main() {
     // Settings.
     await tester.tap(find.byKey(const Key('nav-3')));
     await tester.pump(const Duration(milliseconds: 500));
-    expect(find.text('Egyptian boost'), findsWidgets);
+    expect(find.text('Egyptian Arabic add-on'), findsWidgets);
     clean('settings');
     for (final m in Mode.values) {
       await s.setMode(m);

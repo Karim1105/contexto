@@ -12,11 +12,14 @@ by meaning rather than word for word, fully offline on Windows, Android and Linu
 - **Egyptian fine-tune:** a LoRA adapter for the 7B model, applied only when Egyptian Arabic is involved
 
 ## Design
-The look comes from Al-Andalus, where Arabic and Spanish lived side by side for centuries:
-- **Colours and mark:** lapis blue and saffron gold on warm paper, an eight-point star tile pattern, and a horseshoe-arch logo ("a doorway between languages").
-- **Type:** Instrument Serif for headings (Amiri for Arabic) and IBM Plex Sans Arabic for all text, so Latin and Arabic script match.
-- **Themes and layouts:** light and dark themes; a sidebar on desktop, a compact rail on tablets, and bottom navigation on phones.
-- **Previews:** `SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window (desktop light and dark, tablet, phone). `ICONS=<dir> flutter test test/icon_test.dart` renders the app icon from the same painter the app uses.
+The identity comes from Al-Andalus, where Arabic and Spanish lived side by side for centuries: lapis blue and
+saffron on warm paper, with a horseshoe-arch logo. The interface itself is deliberately quiet:
+- **Type:** hierarchy comes from type and spacing rather than boxes. IBM Plex Sans Arabic covers Latin and Arabic in one family, and Instrument Serif (Amiri for Arabic) is kept for the wordmark and dictionary headwords, as in a printed dictionary.
+- **Colour:** each colour has one job. Lapis marks the translation, saffron marks focus and highlights, and everything else is neutral.
+- **Controls:** small, consistent radii (10 px for controls, 14 px for panes). Lists are separated by hairlines rather than being card stacks.
+- **Copy:** plain and specific. Real example sentences instead of feature lists, and real numbers ("1.3 s, on this device").
+- **Layouts:** light and dark themes; a sidebar on desktop, a compact rail on tablets, bottom navigation on phones.
+- **Previews:** `SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window. `ICONS=<dir> flutter test test/icon_test.dart` renders the app icon.
 
 ## Repository layout
 | Path | What |

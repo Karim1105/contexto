@@ -18,14 +18,14 @@ class ModelInfo {
 }
 
 const catalog = [
-  ModelInfo('lite', 'Fast (1.8B)', 'Instant preview, runs on any laptop or mid-range phone', 'Hy-MT3-1.8B-Q8_0.gguf',
+  ModelInfo('lite', 'Fast (1.8B)', 'Small and quick. Runs on any laptop and most phones', 'Hy-MT3-1.8B-Q8_0.gguf',
       'https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/main/Hy-MT3-1.8B-Q8_0.gguf', 1908528448,
       '03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8'),
-  ModelInfo('full', 'Best (7B)', 'Highest offline quality; GPU laptops, 16 GB RAM or flagship phones',
+  ModelInfo('full', 'Best (7B)', 'The best translations. Needs a graphics card, 16 GB of memory, or a flagship phone',
       'Hy-MT3-7B-Q4_K_M.gguf', 'https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/main/Hy-MT3-7B-Q4_K_M.gguf',
       5145531232, 'e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9'),
   // Our Egyptian-Arabic fine-tune (LoRA for the 7B). URL/hash filled in once hosted on Hugging Face.
-  ModelInfo('egypt', 'Egyptian boost', 'Improves Egyptian Arabic with the Best model (add-on)', 'egypt-lora.gguf',
+  ModelInfo('egypt', 'Egyptian Arabic add-on', 'Our fine-tune for Egyptian Arabic, used together with the Best model', 'egypt-lora.gguf',
       // v2 adapter (finetune/out/egypt-lora-v2.gguf). URL stays empty until it is uploaded to
       // Hugging Face; until then the add-on can be installed with "Import file".
       '', 83917120, 'fc903bc11591b48d5c69c66372d82d4182b3032b0dadb78a800cdaf20db3f210'),

@@ -1,8 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Visual identity: "Al-Andalus" — where Arabic and Spanish met.
-/// Lapis blue and saffron gold on warm paper, an eight-point star tile motif,
-/// a serif display face (Instrument Serif / Amiri) and IBM Plex Sans Arabic for text.
+/// Visual identity, taken from Al-Andalus, where Arabic and Spanish met: lapis and saffron
+/// on warm paper, the horseshoe arch as the mark. Kept quiet on purpose: hierarchy comes
+/// from type and spacing, colour is used for meaning (lapis = the translation, saffron =
+/// focus and highlights), and boxes only where they group something.
 @immutable
 class Brand extends ThemeExtension<Brand> {
   const Brand({
@@ -15,66 +16,60 @@ class Brand extends ThemeExtension<Brand> {
     required this.lapis,
     required this.saffron,
     required this.terracotta,
-    required this.panelTop,
-    required this.panelBottom,
+    required this.panel,
     required this.onPanel,
     required this.onPanelMuted,
     required this.success,
     required this.action,
     required this.onAction,
-    required this.actionIcon,
   });
 
   final Color paper, surface, surfaceAlt, line, ink, muted, lapis, saffron, terracotta;
-  final Color panelTop, panelBottom, onPanel, onPanelMuted, success;
 
-  /// Fill for primary buttons and selected controls (lapis by day, saffron by night).
-  final Color action, onAction, actionIcon;
+  /// The translation pane.
+  final Color panel, onPanel, onPanelMuted;
+  final Color success;
+
+  /// Fill for the primary button and selected controls.
+  final Color action, onAction;
 
   static const light = Brand(
-    paper: Color(0xFFF5EFE3),
-    surface: Color(0xFFFFFBF4),
-    surfaceAlt: Color(0xFFEDE4D3),
-    line: Color(0xFFE0D4BE),
-    ink: Color(0xFF1A1E2C),
-    muted: Color(0xFF6E6759),
-    lapis: Color(0xFF1F3C88),
-    saffron: Color(0xFFD4951A),
-    terracotta: Color(0xFFB4512F),
-    panelTop: Color(0xFF1A3278),
-    panelBottom: Color(0xFF274A9A),
-    onPanel: Color(0xFFFBF6EA),
-    onPanelMuted: Color(0xFFB9C4E6),
-    success: Color(0xFF2E7D5B),
-    action: Color(0xFF1F3C88),
+    paper: Color(0xFFF4EFE6),
+    surface: Color(0xFFFFFCF7),
+    surfaceAlt: Color(0xFFEBE4D7),
+    line: Color(0xFFDDD4C4),
+    ink: Color(0xFF1C1F2A),
+    muted: Color(0xFF6F695E),
+    lapis: Color(0xFF213F8C),
+    saffron: Color(0xFFC98A12),
+    terracotta: Color(0xFFAD4E2C),
+    panel: Color(0xFF1E377D),
+    onPanel: Color(0xFFFBF7EE),
+    onPanelMuted: Color(0xFFB3BFE0),
+    success: Color(0xFF2E7552),
+    action: Color(0xFF213F8C),
     onAction: Color(0xFFFFFFFF),
-    actionIcon: Color(0xFFF2B544),
   );
 
   static const dark = Brand(
-    paper: Color(0xFF0C1020),
-    surface: Color(0xFF141A2D),
-    surfaceAlt: Color(0xFF1B2239),
-    line: Color(0xFF263050),
-    ink: Color(0xFFEEE8DA),
-    muted: Color(0xFF9799AE),
-    lapis: Color(0xFF9DB4F6),
-    saffron: Color(0xFFF2B544),
-    terracotta: Color(0xFFE5876A),
-    panelTop: Color(0xFF16215A),
-    panelBottom: Color(0xFF223577),
-    onPanel: Color(0xFFF7F2E5),
-    onPanelMuted: Color(0xFFA9B5DD),
-    success: Color(0xFF5CC596),
-    action: Color(0xFFEDB14A),
+    paper: Color(0xFF111421),
+    surface: Color(0xFF181C2B),
+    surfaceAlt: Color(0xFF212638),
+    line: Color(0xFF2A3044),
+    ink: Color(0xFFECE7DC),
+    muted: Color(0xFF9A9AA8),
+    lapis: Color(0xFFA7B9EE),
+    saffron: Color(0xFFE8AE45),
+    terracotta: Color(0xFFE08A6C),
+    panel: Color(0xFF1B2656),
+    onPanel: Color(0xFFF5F1E7),
+    onPanelMuted: Color(0xFFA2AED6),
+    success: Color(0xFF62C190),
+    action: Color(0xFFE8AE45),
     onAction: Color(0xFF1E1505),
-    actionIcon: Color(0xFF1E1505),
   );
 
   static Brand of(BuildContext context) => Theme.of(context).extension<Brand>()!;
-
-  LinearGradient get panel =>
-      LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight, colors: [panelTop, panelBottom]);
 
   @override
   Brand copyWith() => this;
@@ -93,38 +88,34 @@ class Brand extends ThemeExtension<Brand> {
       lapis: l(lapis, other.lapis),
       saffron: l(saffron, other.saffron),
       terracotta: l(terracotta, other.terracotta),
-      panelTop: l(panelTop, other.panelTop),
-      panelBottom: l(panelBottom, other.panelBottom),
+      panel: l(panel, other.panel),
       onPanel: l(onPanel, other.onPanel),
       onPanelMuted: l(onPanelMuted, other.onPanelMuted),
       success: l(success, other.success),
       action: l(action, other.action),
       onAction: l(onAction, other.onAction),
-      actionIcon: l(actionIcon, other.actionIcon),
     );
   }
 }
 
-/// Display serif (Latin) with a classical naskh fallback for Arabic.
+/// Display serif (Latin) with a classical naskh fallback for Arabic. Used sparingly:
+/// the wordmark, dictionary headwords and the welcome screen.
 TextStyle serif(double size, {Color? color, FontStyle? style, double height = 1.1}) => TextStyle(
       fontFamily: 'Serif',
       fontFamilyFallback: const ['Amiri', 'Plex'],
       fontSize: size,
       height: height,
-      letterSpacing: size > 30 ? -0.6 : -0.2,
+      letterSpacing: size > 30 ? -0.5 : 0,
       fontWeight: FontWeight.w400,
       fontStyle: style,
       color: color,
     );
 
-/// Small uppercase label above a group ("TONE", "FROM").
-TextStyle eyebrow(BuildContext context, {Color? color}) => TextStyle(
-      fontFamily: 'Plex',
-      fontSize: 11,
-      fontWeight: FontWeight.w600,
-      letterSpacing: 1.6,
-      color: color ?? Brand.of(context).muted,
-    );
+/// Small group label ("Examples", "Today").
+TextStyle labelStyle(BuildContext context, {Color? color}) =>
+    TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: color ?? Brand.of(context).muted);
+
+const radius = 10.0, paneRadius = 14.0;
 
 ThemeData buildTheme(Brightness brightness) {
   final b = brightness == Brightness.light ? Brand.light : Brand.dark;
@@ -133,11 +124,11 @@ ThemeData buildTheme(Brightness brightness) {
     brightness: brightness,
     primary: b.action,
     onPrimary: b.onAction,
-    primaryContainer: dark ? const Color(0xFF22306A) : const Color(0xFFDCE3F6),
+    primaryContainer: dark ? const Color(0xFF263160) : const Color(0xFFDDE3F3),
     onPrimaryContainer: dark ? const Color(0xFFDCE3FF) : const Color(0xFF0E1F52),
     secondary: b.saffron,
     onSecondary: const Color(0xFF2A1B00),
-    secondaryContainer: dark ? const Color(0xFF3B2C0B) : const Color(0xFFF7E6C2),
+    secondaryContainer: dark ? const Color(0xFF3B2C0B) : const Color(0xFFF5E7C8),
     onSecondaryContainer: dark ? const Color(0xFFFFE1A6) : const Color(0xFF3A2700),
     tertiary: b.terracotta,
     onTertiary: Colors.white,
@@ -159,106 +150,118 @@ ThemeData buildTheme(Brightness brightness) {
   );
   final base = ThemeData(brightness: brightness, colorScheme: scheme, fontFamily: 'Plex', useMaterial3: true);
   final text = base.textTheme.apply(bodyColor: b.ink, displayColor: b.ink, fontFamily: 'Plex');
-  const stadium = StadiumBorder();
-  final roundInput = OutlineInputBorder(borderRadius: BorderRadius.circular(14), borderSide: BorderSide(color: b.line));
+  final rounded = RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius));
+  final input = OutlineInputBorder(borderRadius: BorderRadius.circular(radius), borderSide: BorderSide(color: b.line));
+  const buttonText = TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w600, fontSize: 14);
   return base.copyWith(
     scaffoldBackgroundColor: b.paper,
     canvasColor: b.paper,
     extensions: [b],
+    splashFactory: InkRipple.splashFactory,
     textTheme: text.copyWith(
       titleLarge: text.titleLarge?.copyWith(fontWeight: FontWeight.w600, fontSize: 20),
       titleMedium: text.titleMedium?.copyWith(fontWeight: FontWeight.w600),
-      labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w600, letterSpacing: 0.2),
+      labelLarge: text.labelLarge?.copyWith(fontWeight: FontWeight.w600),
     ),
     dividerTheme: DividerThemeData(color: b.line, thickness: 1, space: 1),
     cardTheme: CardThemeData(
       color: b.surface,
       elevation: 0,
       margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20), side: BorderSide(color: b.line)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(paneRadius), side: BorderSide(color: b.line)),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: b.surface,
       hintStyle: TextStyle(color: b.muted),
-      border: roundInput,
-      enabledBorder: roundInput,
-      focusedBorder: roundInput.copyWith(borderSide: BorderSide(color: b.action, width: 1.6)),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      border: input,
+      enabledBorder: input,
+      focusedBorder: input.copyWith(borderSide: BorderSide(color: b.lapis, width: 1.4)),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
     ),
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
-        shape: stadium,
-        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 16),
-        textStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w600, fontSize: 14),
+        shape: rounded,
+        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 15),
+        textStyle: buttonText,
       ),
     ),
     outlinedButtonTheme: OutlinedButtonThemeData(
       style: OutlinedButton.styleFrom(
-        shape: stadium,
+        shape: rounded,
         side: BorderSide(color: b.line),
         foregroundColor: b.ink,
-        padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-        textStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w600, fontSize: 14),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+        textStyle: buttonText,
       ),
     ),
     textButtonTheme: TextButtonThemeData(
       style: TextButton.styleFrom(
-        shape: stadium,
-        textStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w600, fontSize: 14),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        foregroundColor: b.lapis,
+        textStyle: buttonText,
       ),
     ),
-    iconButtonTheme: IconButtonThemeData(style: IconButton.styleFrom(foregroundColor: b.muted)),
+    iconButtonTheme: IconButtonThemeData(
+      style: IconButton.styleFrom(
+          foregroundColor: b.muted, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+    ),
     chipTheme: ChipThemeData(
-      shape: stadium,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       side: BorderSide(color: b.line),
       backgroundColor: b.surface,
       selectedColor: b.action,
-      checkmarkColor: scheme.onPrimary,
-      labelStyle: TextStyle(fontFamily: 'Plex', color: b.ink, fontWeight: FontWeight.w500, fontSize: 13.5),
-      secondaryLabelStyle: TextStyle(fontFamily: 'Plex', color: scheme.onPrimary, fontWeight: FontWeight.w600),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      labelStyle: TextStyle(fontFamily: 'Plex', color: b.ink, fontSize: 13),
     ),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? scheme.onPrimary : b.muted),
+      thumbColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? b.onAction : b.muted),
       trackColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? b.action : b.surfaceAlt),
       trackOutlineColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? b.action : b.line),
     ),
+    radioTheme: RadioThemeData(
+      fillColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.selected) ? b.action : b.muted),
+    ),
     tooltipTheme: TooltipThemeData(
-      decoration: BoxDecoration(color: b.ink, borderRadius: BorderRadius.circular(8)),
+      decoration: BoxDecoration(color: b.ink, borderRadius: BorderRadius.circular(6)),
       textStyle: TextStyle(fontFamily: 'Plex', color: b.paper, fontSize: 12),
-      waitDuration: const Duration(milliseconds: 400),
+      waitDuration: const Duration(milliseconds: 500),
     ),
     snackBarTheme: SnackBarThemeData(
       behavior: SnackBarBehavior.floating,
       backgroundColor: b.ink,
       contentTextStyle: TextStyle(fontFamily: 'Plex', color: b.paper),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-      width: 320,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+      width: 280,
     ),
     popupMenuTheme: PopupMenuThemeData(
       color: b.surface,
       surfaceTintColor: Colors.transparent,
-      elevation: 12,
-      shadowColor: Colors.black.withValues(alpha: 0.25),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: b.line)),
+      elevation: 8,
+      shadowColor: Colors.black.withValues(alpha: 0.2),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius), side: BorderSide(color: b.line)),
     ),
     dialogTheme: DialogThemeData(
       backgroundColor: b.surface,
       surfaceTintColor: Colors.transparent,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(paneRadius)),
     ),
     progressIndicatorTheme: ProgressIndicatorThemeData(color: b.saffron, linearTrackColor: Colors.transparent),
+    textSelectionTheme: TextSelectionThemeData(
+      cursorColor: b.saffron,
+      selectionColor: b.saffron.withValues(alpha: 0.3),
+      selectionHandleColor: b.saffron,
+    ),
     scrollbarTheme: ScrollbarThemeData(
-      thickness: WidgetStateProperty.all(6),
+      thickness: WidgetStateProperty.all(5),
       radius: const Radius.circular(3),
-      thumbColor: WidgetStateProperty.all(b.muted.withValues(alpha: 0.35)),
+      thumbColor: WidgetStateProperty.all(b.muted.withValues(alpha: 0.3)),
     ),
     segmentedButtonTheme: SegmentedButtonThemeData(
       style: SegmentedButton.styleFrom(
         side: BorderSide(color: b.line),
+        shape: rounded,
         selectedBackgroundColor: b.action,
-        selectedForegroundColor: scheme.onPrimary,
+        selectedForegroundColor: b.onAction,
         textStyle: const TextStyle(fontFamily: 'Plex', fontWeight: FontWeight.w600),
       ),
     ),

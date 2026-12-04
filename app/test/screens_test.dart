@@ -98,6 +98,7 @@ void main() {
       s.input = 'الواد ده دمه خفيف أوي، وكل ما بيتكلم بيموتنا من الضحك.';
       s.output = 'Este chico es muy gracioso: cada vez que habla nos morimos de risa.';
       s.outputEngine = 'Best (7B)';
+      s.took = const Duration(milliseconds: 1340);
       s.setLangs('ar-EG', 'es-ES');
       s.setPreset('friendly');
       await settle(20);
@@ -135,6 +136,11 @@ void main() {
       await tester.tap(find.byKey(const Key('dict-dir-ar>es')));
       await tester.enterText(find.byKey(const Key('dict-search')), 'كتاب');
       await shot('$tag-7-dictionary-ar');
+      for (final dir in ['es>en', 'es>ar']) {
+        await tester.tap(find.byKey(Key('dict-dir-$dir')));
+        await tester.enterText(find.byKey(const Key('dict-search')), 'casa');
+        await shot('$tag-7-dictionary-$dir');
+      }
       await tester.enterText(find.byKey(const Key('dict-search')), '');
       await tester.tap(find.byKey(const Key('dict-dir-en>es')));
 
