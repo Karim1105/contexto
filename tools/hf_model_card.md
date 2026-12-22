@@ -18,8 +18,7 @@ these files itself and checks their SHA-256; they also run with llama.cpp.
 |---|---|---|---|
 | `egypt-lora.gguf` | LoRA adapter for Hy-MT3-7B, applied only when Egyptian Arabic is the source or target | 84 MB | `fc903bc11591b48d5c69c66372d82d4182b3032b0dadb78a800cdaf20db3f210` |
 | `Hy-MT3-1.8B-contexto-Q8_0.gguf` | Hy-MT3-1.8B distilled from the 7B with the app's prompts, merged, Q8_0 | 1.9 GB | `8a50d77cf799cf75586782576566b998902e3ae7ca194972ba721cdeafa9ce88` |
-
-The 7B itself is the stock `tencent/Hy-MT3-7B-GGUF` (Q4_K_M).
+| `Hy-MT3-7B-Q4_K_M.gguf` | Unchanged copy of `tencent/Hy-MT3-7B-GGUF` (Q4_K_M), kept here so the app downloads everything from one place | 5.1 GB | `e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9` |
 
 ## Egyptian adapter
 Trained with QLoRA on human Egyptian ↔ English pairs from ArzEn-MultiGenre and MADAR (Cairo), with Spanish

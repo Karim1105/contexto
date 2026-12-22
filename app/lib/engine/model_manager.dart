@@ -30,7 +30,7 @@ const catalog = [
           'https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/main/Hy-MT3-1.8B-Q8_0.gguf', 1908528448,
           '03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8')),
   ModelInfo('full', 'Best (7B)', 'The best translations. Needs a graphics card, 16 GB of memory, or a flagship phone',
-      'Hy-MT3-7B-Q4_K_M.gguf', 'https://huggingface.co/tencent/Hy-MT3-7B-GGUF/resolve/main/Hy-MT3-7B-Q4_K_M.gguf',
+      'Hy-MT3-7B-Q4_K_M.gguf', 'https://huggingface.co/Tigeroats/contexto-models/resolve/main/Hy-MT3-7B-Q4_K_M.gguf',
       5145531232, 'e08a5098918c6615e1a84fbe714637237bfdc832e17761bdde4bb65878eb17c9'),
   // Our Egyptian-Arabic fine-tune (LoRA for the 7B). URL/hash filled in once hosted on Hugging Face.
   ModelInfo('egypt', 'Egyptian Arabic add-on', 'Our fine-tune for Egyptian Arabic, used together with the Best model', 'egypt-lora.gguf',

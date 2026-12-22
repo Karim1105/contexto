@@ -2,7 +2,7 @@
 ; Produces Output\Contexto-Setup.exe. Models are downloaded in-app on first run
 ; (or bundle them: uncomment the [Files] model lines and the app will find them).
 #define AppName "Contexto"
-#define AppVersion "1.0.0"
+#define AppVersion "1.0.1"
 #define Build "..\build\windows\x64\runner\Release"
 
 [Setup]
