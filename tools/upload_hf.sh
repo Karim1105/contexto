@@ -21,6 +21,7 @@ for row in "${FILES[@]}"; do
 done
 "$HF" auth whoami >/dev/null 2>&1 || "$HF" auth login
 "$HF" repos create "$REPO" --type model --exist-ok
+"$HF" upload "$REPO" "$ROOT/tools/hf_model_card.md" README.md --commit-message "Model card"
 
 for row in "${FILES[@]}"; do
   IFS='|' read -r file name _ bytes msg <<<"$row"
