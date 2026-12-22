@@ -24,12 +24,12 @@ void main() {
         File('$out/$name.png').writeAsBytesSync(png!.buffer.asUint8List());
       });
     }
-    // README banner: the wordmark on the app's own paper colour, one file per theme
+    // README banner: the wordmark on a transparent background, light-theme ink and dark-theme ink
     await tester.runAsync(() async {
       final l = FontLoader('Serif')..addFont(File('assets/fonts/InstrumentSerif-Regular.ttf').readAsBytes().then(ByteData.sublistView));
       await l.load();
     });
-    tester.view.physicalSize = const Size(1600, 520);
+    tester.view.physicalSize = const Size(1000, 220);
     for (final (name, brightness) in [('banner-light', Brightness.light), ('banner-dark', Brightness.dark)]) {
       final key = GlobalKey();
       final theme = buildTheme(brightness);
@@ -39,7 +39,7 @@ void main() {
         home: RepaintBoundary(
           key: key,
           child: Material(
-            color: theme.extension<Brand>()!.paper,
+            type: MaterialType.transparency,
             child: const SizedBox.expand(child: Center(child: Wordmark(size: 120))),
           ),
         ),
