@@ -1,57 +1,89 @@
-# Contexto — offline, context-aware translator (EN / AR ⇄ ES)
+# Contexto
 
-Translates **English** and **Arabic (Modern Standard + Egyptian)** to and from **Spanish (Spain + Latin America)**
-by meaning rather than word for word, fully offline on Windows, Android and Linux.
+An offline translator between **English**, **Arabic** (Modern Standard and Egyptian) and **Spanish** (Spain and
+Latin America) that follows tone and context. It translates by meaning rather than word for word, and runs
+entirely on your own computer or phone: Windows, Linux and Android.
 
-- **Presets:** General, Friendly, Formal, Political, Business, Academic, Legal, Medical, Technical
-- **Context box:** "a waiter talking to a customer" turns *table* into *mesa*; "a data analyst's report" turns it into *tabla*
-- **Two engines:** a fast 1.8B model drafts while you type, then the 7B model replaces the draft with the final translation
-- **Idiom table:** known idioms are passed to the model as hints (*دمه خفيف* → *es muy gracioso*, not "light blood")
-- **Offline dictionary:** 345k entries from Wiktionary, plus 170k real sentence pairs from Tatoeba ("In context")
-- **Optional online boost:** with a free Google Gemini key; switches back to the offline models automatically when it fails
-- **Egyptian fine-tune:** a LoRA adapter for the 7B model, applied only when Egyptian Arabic is involved
+<p align="center">
+  <img src="docs/screenshots/light-2-context.png" width="720" alt="Translating with a context note">
+</p>
+
+## Download
+Get the latest build from **[Releases](https://github.com/Karim1105/contexto/releases/latest)**:
+
+| Platform | File | Notes |
+|---|---|---|
+| Windows 10/11 (64-bit) | `Contexto-Setup.exe` | The installer is not code-signed, so SmartScreen may ask you to confirm ("More info" → "Run anyway") |
+| Linux (x86-64) | `Contexto-linux-x64.tar.gz` | Extract and run `Contexto/contexto`. Needs GTK 3; a Vulkan driver lets it use the graphics card |
+| Android 9+ (arm64) | `Contexto-android-arm64.apk` | Allow installs from this source when asked. Uninstall an older build first if Android refuses to update it |
+
+On first launch the app checks your hardware and recommends which translation models to download (1.9 GB to
+7 GB, resumable, checked with SHA-256). On a machine with no internet, copy the model files over and use
+**Settings → Models → Import file**.
+
+| Model | Size | Runs well on |
+|---|---|---|
+| Fast (1.8B) | 1.9 GB | Any laptop with 8 GB of memory, most phones |
+| Best (7B) | 5.1 GB | A graphics card with 6 GB, 16 GB of memory, or a flagship phone (12 GB) |
+| Egyptian Arabic add-on | 84 MB | Used with the Best model whenever Egyptian Arabic is involved |
+
+## Features
+- **Tone presets:** General, Friendly, Formal, Political, Business, Academic, Legal, Medical, Technical
+- **Context note:** "a waiter talking to a customer" turns *table* into *mesa*; "a data analyst's report" turns it into *tabla*
+- **Regional varieties:** Spain or Latin American Spanish, Modern Standard or Egyptian Arabic, in both directions
+- **Two engines:** the Fast model drafts while you type, then the Best model replaces the draft
+- **Idioms and slang:** known expressions are passed to the model as hints (*دمه خفيف* → *es muy gracioso*, not "light blood"; *estoy hecho polvo* → "I'm exhausted")
+- **Offline dictionary:** 345k entries from Wiktionary, plus 170k real sentence pairs from Tatoeba
+- **History** of past translations, light and dark themes, layouts for desktop, tablet and phone
+- **Optional online boost:** with a free Google Gemini key; falls back to the offline models when it fails
+
+## How it works
+Every request goes through the same pipeline, in pure Dart: the text is split into sentences (with the previous
+ones kept as context), matched against the idiom table, and turned into a prompt in Hy-MT3's own format with the
+chosen tone, variety and context note. The prompt wording depends on the direction: Spanish source text gets
+extra instructions about dropped subject pronouns and keeping the tone. The model runs through llama.cpp
+(via `llamadart`, bundled into the app). If an answer comes back in the wrong language or echoes the prompt, it
+is retried with a minimal prompt. Results are cached in SQLite.
+
+The Egyptian add-on and the Fast model are our own fine-tunes; see the sections below.
 
 ## Design
 The identity comes from Al-Andalus, where Arabic and Spanish lived side by side for centuries: lapis blue and
 saffron on warm paper, with a horseshoe-arch logo. The interface itself is deliberately quiet:
 - **Type:** hierarchy comes from type and spacing rather than boxes. IBM Plex Sans Arabic covers Latin and Arabic in one family, and Instrument Serif (Amiri for Arabic) is kept for the wordmark and dictionary headwords, as in a printed dictionary.
 - **Colour:** each colour has one job. Lapis marks the translation, saffron marks focus and highlights, and everything else is neutral.
-- **Controls:** small, consistent radii (10 px for controls, 14 px for panes). Lists are separated by hairlines rather than being card stacks.
-- **Copy:** plain and specific. Real example sentences instead of feature lists, and real numbers ("1.3 s, on this device").
-- **Layouts:** light and dark themes; a sidebar on desktop, a compact rail on tablets, bottom navigation on phones.
-- **Previews:** `SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window. `ICONS=<dir> flutter test test/icon_test.dart` renders the app icon.
+- **Layouts:** a sidebar on desktop, a compact rail on tablets, bottom navigation on phones. More screenshots are in [`docs/screenshots/`](docs/screenshots).
 
 ## Repository layout
 | Path | What |
 |---|---|
-| `app/` | Flutter app (Windows, Android, Linux). Engine is llama.cpp via `llamadart`, bundled into the app |
-| `app/assets/prompt_spec.json` | Prompt wording and presets, shared by the app, the benchmark and the training scripts |
-| `app/assets/idioms.json` | Idiom / terminology hints |
-| `bench/` | Model comparison: 36 hard test cases (`testset.jsonl`), runner, reports |
-| `finetune/` | Egyptian fine-tune pipeline: prep, pivot, replay, build, train (QLoRA, 6 GB GPU), eval, export |
-| `finetune/lite/` | Distils the 7B into the Fast 1.8B model (`run_lite.sh`, end to end) |
+| `app/` | The Flutter app (Windows, Android, Linux) |
+| `app/assets/prompt_spec.json` | Prompt wording and presets, shared by the app, the benchmarks and the training scripts |
+| `app/assets/idioms.json` | Idiom and slang hints |
+| `bench/` | Model comparison: 36 hard test cases, runner, results |
 | `bench/reverse/` | Spanish → English/Arabic test set, harness and before/after report |
-| `tools/upload_hf.sh` | Uploads the Egyptian add-on and the distilled 1.8B to Hugging Face and fills in the app's download links |
-| `.github/workflows/build.yml` | Builds the Windows installer and the Android APK on GitHub |
-| `tools/build_dict.py` | Builds `app/assets/dict.sqlite` |
+| `finetune/` | Egyptian fine-tune: prep, pivot, replay, train (QLoRA on a 6 GB GPU), eval, export |
+| `finetune/lite/` | Distils the 7B into the Fast 1.8B model (`run_lite.sh`, end to end) |
+| `tools/build_dict.py` | Builds the dictionary (`app/assets/dict.sqlite`) from Wiktionary and Tatoeba |
+| `tools/upload_hf.sh` | Publishes the fine-tuned models to Hugging Face and fills in the app's download links |
+| `.github/workflows/build.yml` | Builds the Windows installer, Linux app and APK; a `v*` tag publishes a release |
 
-## Building
+## Building from source
 Requirements: Flutter 3.50+, plus JDK 17 and the Android SDK for the APK.
 ```bash
 cd app
 flutter build linux --release                                   # Linux
 flutter build apk --release --target-platform android-arm64     # Android
-flutter build windows --release                                 # Windows (run on Windows)
+flutter build windows --release                                 # Windows (on Windows)
 ```
 On Windows, then compile `app/windows/installer.iss` with Inno Setup 6 to get `Contexto-Setup.exe`.
-Without a Windows machine: every push to `main` runs `.github/workflows/build.yml`, which builds
-`Contexto-Setup.exe` and the APK; download them from the run's Artifacts (a `v*` tag also makes a release).
+GitHub Actions does all three on every push to `main` (download them from the run's Artifacts).
 On a slow connection, pre-download the llamadart native bundle into
 `~/.pub-cache/hosted/pub.dev/llamadart-<ver>/.dart_tool/llamadart/native_bundles_v2/<tag>/<platform>/`
 (the build hook gives up after 10 minutes).
 
-The models download from inside the app on first run (with a hardware check, resumable download and SHA-256
-verification), or can be installed with **Import file** for machines that are always offline.
+Tests: `flutter test`. The tests that need a model run when `MODEL` (and `ADAPTER`) point at GGUF files.
+`SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window.
 
 ## Model choice (bench/, 36 hard cases + manual review)
 | Model | Verdict |

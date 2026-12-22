@@ -271,7 +271,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   Text('Contexto 1.0', style: TextStyle(fontWeight: FontWeight.w600, color: b.ink)),
                   const SizedBox(height: 4),
                   Text(
-                    'A graduation project: offline translation between English, Arabic (Standard and Egyptian) '
+                    'Offline translation between English, Arabic (Standard and Egyptian) '
                     'and Spanish (Spain and Latin America) that follows tone and context.',
                     style: TextStyle(fontSize: 13.5, color: b.ink, height: 1.5),
                   ),

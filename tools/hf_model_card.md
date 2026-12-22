@@ -11,7 +11,7 @@ tags: [translation, gguf, llama.cpp, lora]
 # Contexto models
 
 Fine-tunes used by **Contexto**, an offline, context-aware translator between English / Arabic (Modern
-Standard and Egyptian) and Spanish (Spain and Latin America), built as a graduation project. The app downloads
+Standard and Egyptian) and Spanish (Spain and Latin America). The app downloads
 these files itself and checks their SHA-256; they also run with llama.cpp.
 
 | File | What | Size | SHA-256 |

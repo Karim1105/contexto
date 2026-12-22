@@ -9,7 +9,7 @@
 AppId={{6B0F2E3C-6A57-4C64-9D0E-5B7E7B1A2C11}
 AppName={#AppName}
 AppVersion={#AppVersion}
-AppPublisher=Graduation Project
+AppPublisher=Contexto
 DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 OutputBaseFilename=Contexto-Setup
