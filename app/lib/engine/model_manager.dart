@@ -23,9 +23,9 @@ class ModelInfo {
 
 const catalog = [
   // Our distilled 1.8B (finetune/lite/): trained on the 7B's translations, same size as the stock one.
-  // URL stays empty until tools/upload_hf.sh puts it on Hugging Face; until then the stock 1.8B is used.
+  // An existing install of the stock 1.8B keeps working until this one is downloaded or imported.
   ModelInfo('lite', 'Fast (1.8B)', 'Small and quick. Runs on any laptop and most phones', 'Hy-MT3-1.8B-contexto-Q8_0.gguf',
-      '', 1908528352, '8a50d77cf799cf75586782576566b998902e3ae7ca194972ba721cdeafa9ce88',
+      'https://huggingface.co/Tigeroats/contexto-models/resolve/main/Hy-MT3-1.8B-contexto-Q8_0.gguf', 1908528352, '8a50d77cf799cf75586782576566b998902e3ae7ca194972ba721cdeafa9ce88',
       stock: ModelInfo('lite', 'Fast (1.8B)', '', 'Hy-MT3-1.8B-Q8_0.gguf',
           'https://huggingface.co/tencent/Hy-MT3-1.8B-GGUF/resolve/main/Hy-MT3-1.8B-Q8_0.gguf', 1908528448,
           '03e246991a57d31fe01ac203331e032eabd327ffd0098e570411b811f6119af8')),

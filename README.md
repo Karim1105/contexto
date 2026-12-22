@@ -32,6 +32,8 @@ On first launch the app checks your hardware and recommends which translation mo
 | Best (7B) | 5.1 GB | A graphics card with 6 GB, 16 GB of memory, or a flagship phone (12 GB) |
 | Egyptian Arabic add-on | 84 MB | Used with the Best model whenever Egyptian Arabic is involved |
 
+Our fine-tuned models are on Hugging Face: **[Tigeroats/contexto-models](https://huggingface.co/Tigeroats/contexto-models)**.
+
 ## Screenshots
 
 **Desktop**
