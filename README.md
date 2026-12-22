@@ -1,11 +1,16 @@
-# Contexto
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/banner-dark.png">
+    <img src="docs/banner-light.png" width="640" alt="Contexto">
+  </picture>
+</p>
 
 An offline translator between **English**, **Arabic** (Modern Standard and Egyptian) and **Spanish** (Spain and
 Latin America) that follows tone and context. It translates by meaning rather than word for word, and runs
 entirely on your own computer or phone: Windows, Linux and Android.
 
 <p align="center">
-  <img src="docs/screenshots/light-2-context.png" width="720" alt="Translating with a context note">
+  <img src="docs/screenshots/light-1-translate.png" width="820" alt="Egyptian Arabic to Spanish, with the idiom explained">
 </p>
 
 ## Download
@@ -26,6 +31,41 @@ On first launch the app checks your hardware and recommends which translation mo
 | Fast (1.8B) | 1.9 GB | Any laptop with 8 GB of memory, most phones |
 | Best (7B) | 5.1 GB | A graphics card with 6 GB, 16 GB of memory, or a flagship phone (12 GB) |
 | Egyptian Arabic add-on | 84 MB | Used with the Best model whenever Egyptian Arabic is involved |
+
+## Screenshots
+
+**Desktop**
+
+| | |
+|---|---|
+| <img src="docs/screenshots/light-2-context.png" alt="Context note"> | <img src="docs/screenshots/light-3-draft.png" alt="Live draft"> |
+| A context note turns *table* into *tabla* (a spreadsheet) instead of *mesa* | The Fast model drafts while you type; the Best model then replaces the draft |
+| <img src="docs/screenshots/light-6-dictionary.png" alt="Dictionary"> | <img src="docs/screenshots/light-7-dictionary-ar.png" alt="Arabic dictionary"> |
+| Dictionary with real example sentences | Arabic → Spanish lookups |
+| <img src="docs/screenshots/light-8-history.png" alt="History"> | <img src="docs/screenshots/light-9-settings.png" alt="Settings"> |
+| History of past translations | Models, hardware check and offline import |
+| <img src="docs/screenshots/light-0-setup.png" alt="First run"> | <img src="docs/screenshots/light-4-empty.png" alt="Empty state"> |
+| First run: recommends models for this hardware | Starting point with example sentences |
+
+**Dark theme**
+
+| | |
+|---|---|
+| <img src="docs/screenshots/dark-1-translate.png" alt="Translate, dark"> | <img src="docs/screenshots/dark-6-dictionary.png" alt="Dictionary, dark"> |
+| <img src="docs/screenshots/dark-2-context.png" alt="Context, dark"> | <img src="docs/screenshots/dark-8-history.png" alt="History, dark"> |
+
+**Phone**
+
+| | | | |
+|---|---|---|---|
+| <img src="docs/screenshots/phone-1-translate.png" alt="Translate on a phone"> | <img src="docs/screenshots/phone-2-context.png" alt="Context on a phone"> | <img src="docs/screenshots/phone-6-dictionary.png" alt="Dictionary on a phone"> | <img src="docs/screenshots/phone-8-history.png" alt="History on a phone"> |
+| Translate | Context note | Dictionary | History |
+
+**Tablet**
+
+| | |
+|---|---|
+| <img src="docs/screenshots/mid-1-translate.png" alt="Translate on a tablet"> | <img src="docs/screenshots/mid-6-dictionary.png" alt="Dictionary on a tablet"> |
 
 ## Features
 - **Tone presets:** General, Friendly, Formal, Political, Business, Academic, Legal, Medical, Technical
@@ -52,7 +92,7 @@ The identity comes from Al-Andalus, where Arabic and Spanish lived side by side 
 saffron on warm paper, with a horseshoe-arch logo. The interface itself is deliberately quiet:
 - **Type:** hierarchy comes from type and spacing rather than boxes. IBM Plex Sans Arabic covers Latin and Arabic in one family, and Instrument Serif (Amiri for Arabic) is kept for the wordmark and dictionary headwords, as in a printed dictionary.
 - **Colour:** each colour has one job. Lapis marks the translation, saffron marks focus and highlights, and everything else is neutral.
-- **Layouts:** a sidebar on desktop, a compact rail on tablets, bottom navigation on phones. More screenshots are in [`docs/screenshots/`](docs/screenshots).
+- **Layouts:** a sidebar on desktop, a compact rail on tablets, bottom navigation on phones. Every screen in both themes and all three sizes is in [`docs/screenshots/`](docs/screenshots).
 
 ## Repository layout
 | Path | What |
@@ -83,7 +123,8 @@ On a slow connection, pre-download the llamadart native bundle into
 (the build hook gives up after 10 minutes).
 
 Tests: `flutter test`. The tests that need a model run when `MODEL` (and `ADAPTER`) point at GGUF files.
-`SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window.
+`SHOTS=<dir> flutter test test/screens_test.dart` renders every page to PNG without a window, and
+`ICONS=<dir> flutter test test/icon_test.dart` renders the app icon and the banner above.
 
 ## Model choice (bench/, 36 hard cases + manual review)
 | Model | Verdict |
