@@ -29,6 +29,10 @@ saffron on warm paper, with a horseshoe-arch logo. The interface itself is delib
 | `app/assets/idioms.json` | Idiom / terminology hints |
 | `bench/` | Model comparison: 36 hard test cases (`testset.jsonl`), runner, reports |
 | `finetune/` | Egyptian fine-tune pipeline: prep, pivot, replay, build, train (QLoRA, 6 GB GPU), eval, export |
+| `finetune/lite/` | Distils the 7B into the Fast 1.8B model (`run_lite.sh`, end to end) |
+| `bench/reverse/` | Spanish → English/Arabic test set, harness and before/after report |
+| `tools/upload_hf.sh` | Uploads the Egyptian add-on and the distilled 1.8B to Hugging Face and fills in the app's download links |
+| `.github/workflows/build.yml` | Builds the Windows installer and the Android APK on GitHub |
 | `tools/build_dict.py` | Builds `app/assets/dict.sqlite` |
 
 ## Building
@@ -40,6 +44,8 @@ flutter build apk --release --target-platform android-arm64     # Android
 flutter build windows --release                                 # Windows (run on Windows)
 ```
 On Windows, then compile `app/windows/installer.iss` with Inno Setup 6 to get `Contexto-Setup.exe`.
+Without a Windows machine: every push to `main` runs `.github/workflows/build.yml`, which builds
+`Contexto-Setup.exe` and the APK; download them from the run's Artifacts (a `v*` tag also makes a release).
 On a slow connection, pre-download the llamadart native bundle into
 `~/.pub-cache/hosted/pub.dev/llamadart-<ver>/.dart_tool/llamadart/native_bundles_v2/<tag>/<platform>/`
 (the build hook gives up after 10 minutes).
@@ -71,6 +77,14 @@ v2 mixes in 5.5k replay examples (the base model's own outputs across all preset
 On the 36-case bench, v2 brings back everything v1 broke (formal *usted*, *tabla* vs *mesa* from context, no
 *computer → car*, no tokenized punctuation). The app applies the adapter only to requests involving Egyptian;
 all other directions use the untouched base model.
+
+## Distilled Fast model (finetune/lite/)
+The stock 1.8B sometimes answered in the wrong language, lost who did what in Spanish, or translated idioms
+word for word. Gemma 4 12B wrote 3,655 natural source sentences (Spanish from nine regions, US/UK English, MSA,
+ten registers); the 7B with the Egyptian adapter translated 12,255 requests using the app's own prompts; a LoRA
+on the 1.8B learned from the 12,152 that passed the checks, merged and exported at the stock size (Q8_0).
+On the Spanish → English/Arabic set it is better on about 30 of 118 outputs and worse on about 12
+(`bench/reverse/report.md`). Until it is on Hugging Face the app downloads the stock 1.8B instead.
 
 ## Credits and licences
 Hy-MT3 (Tencent, Apache-2.0) · llama.cpp (MIT) · llamadart (MIT) · Wiktionary via kaikki.org (CC BY-SA) ·

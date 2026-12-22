@@ -6,4 +6,5 @@ models/
 *.gguf
 *.part
 bench/results/*.server.log
-app/assets/dict.sqlite
+__pycache__/
+*.pyc

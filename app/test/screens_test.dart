@@ -139,7 +139,7 @@ void main() {
       for (final dir in ['es>en', 'es>ar']) {
         await tester.tap(find.byKey(Key('dict-dir-$dir')));
         await tester.enterText(find.byKey(const Key('dict-search')), 'casa');
-        await shot('$tag-7-dictionary-$dir');
+        await shot('$tag-7-dictionary-${dir.replaceAll('>', '-to-')}');
       }
       await tester.enterText(find.byKey(const Key('dict-search')), '');
       await tester.tap(find.byKey(const Key('dict-dir-en>es')));
