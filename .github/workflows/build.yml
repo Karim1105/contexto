@@ -35,6 +35,15 @@ jobs:
           $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
           if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
           & $iscc windows\installer.iss
+      - name: Smoke test (install silently, launch, must still be running after 30 s)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Start-Process windows\Output\Contexto-Setup.exe -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/DIR=C:\Contexto' -Wait
+          $p = Start-Process C:\Contexto\contexto.exe -PassThru
+          Start-Sleep 30
+          if ($p.HasExited) { Write-Error "contexto.exe exited with code $($p.ExitCode)"; exit 1 }
+          Write-Host "contexto.exe is running (pid $($p.Id))"; Stop-Process $p
       - uses: actions/upload-artifact@v4
         with:
           name: Contexto-Windows

@@ -36,7 +36,7 @@ const catalog = [
   ModelInfo('egypt', 'Egyptian Arabic add-on', 'Our fine-tune for Egyptian Arabic, used together with the Best model', 'egypt-lora.gguf',
       // v2 adapter (finetune/out/egypt-lora-v2.gguf). URL stays empty until it is uploaded to
       // Hugging Face; until then the add-on can be installed with "Import file".
-      '', 83917120, 'fc903bc11591b48d5c69c66372d82d4182b3032b0dadb78a800cdaf20db3f210'),
+      'https://huggingface.co/Tigeroats/contexto-models/resolve/main/egypt-lora.gguf', 83917120, 'fc903bc11591b48d5c69c66372d82d4182b3032b0dadb78a800cdaf20db3f210'),
 ];
 
 /// Models the user picks as engines (the adapter is an add-on, not an engine).
