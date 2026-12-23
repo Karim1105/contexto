@@ -32,12 +32,27 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+
+      # GitHub shows step logs only to signed-in users; annotations are public, so each test's
+      # output tail goes into one.
+      - name: Test-output helper
+        run: |
+          @'
+          param($Title, $File, $Name)
+          flutter test $File --plain-name $Name 2>&1 | Tee-Object -FilePath out.txt
+          $code = $LASTEXITCODE
+          $tail = (Get-Content out.txt -Tail 60 | Where-Object { $_ -notmatch '^\s*$' }) -join "`n"
+          $tail = $tail.Replace('%', '%25').Replace("`r", '').Replace("`n", '%0A')
+          $level = if ($code) { 'error' } else { 'notice' }
+          Write-Host "::${level} title=${Title}::${tail}"
+          exit $code
+          '@ | Set-Content ft.ps1
       - name: Unit tests
         run: flutter test
       - name: Hardware check (RAM from PowerShell, graphics card from Vulkan)
         env:
           ASSESS: '1'
-        run: flutter test test/hardware_test.dart --plain-name "assess reads"
+        run: ./ft.ps1 hardware test/hardware_test.dart 'assess reads'
       - uses: actions/cache@v4
         id: models
         with:
@@ -54,9 +69,10 @@ jobs:
       - name: Fast model (1.8B) translates
         env:
           MODEL: ${{ runner.temp }}\models\Hy-MT3-1.8B-contexto-Q8_0.gguf
-        run: flutter test test/engine_test.dart --plain-name "end-to-end"
+        run: ./ft.ps1 1.8B test/engine_test.dart end-to-end
       - name: Best model (7B) with the Egyptian adapter
+        if: ${{ !cancelled() && steps.models.outcome == 'success' }}
         env:
           MODEL: ${{ runner.temp }}\models\Hy-MT3-7B-Q4_K_M.gguf
           ADAPTER: ${{ runner.temp }}\models\egypt-lora.gguf
-        run: flutter test test/engine_test.dart --plain-name "Egyptian adapter"
+        run: ./ft.ps1 7B test/engine_test.dart 'Egyptian adapter'
