@@ -53,6 +53,14 @@ jobs:
         env:
           ASSESS: '1'
         run: ./ft.ps1 hardware test/hardware_test.dart 'assess reads'
+      # The model tests load llama.cpp's backend DLLs from the release build, i.e. the same files
+      # the installer ships (under `flutter test` llamadart otherwise looks in the Flutter SDK).
+      - name: Release build (the DLLs the installer ships)
+        run: |
+          flutter build windows --release
+          $dlls = (Get-ChildItem -Recurse build\windows\x64\runner\Release -Filter *.dll | ForEach-Object { "$($_.Name) $($_.Length)" }) -join '%0A'
+          Write-Host "::notice title=DLLs in the release build::${dlls}"
+          if (-not (Test-Path build\windows\x64\runner\Release\ggml-cpu*.dll)) { Write-Error 'no ggml-cpu DLL in the release build'; exit 1 }
       - uses: actions/cache@v4
         id: models
         with:
@@ -68,11 +76,13 @@ jobs:
           Get-ChildItem $d | Format-Table Name, Length
       - name: Fast model (1.8B) translates
         env:
+          LLAMADART_BACKEND_MODULE_DIR: ${{ github.workspace }}\app\build\windows\x64\runner\Release
           MODEL: ${{ runner.temp }}\models\Hy-MT3-1.8B-contexto-Q8_0.gguf
         run: ./ft.ps1 1.8B test/engine_test.dart end-to-end
       - name: Best model (7B) with the Egyptian adapter
         if: ${{ !cancelled() && steps.models.outcome == 'success' }}
         env:
+          LLAMADART_BACKEND_MODULE_DIR: ${{ github.workspace }}\app\build\windows\x64\runner\Release
           MODEL: ${{ runner.temp }}\models\Hy-MT3-7B-Q4_K_M.gguf
           ADAPTER: ${{ runner.temp }}\models\egypt-lora.gguf
         run: ./ft.ps1 7B test/engine_test.dart 'Egyptian adapter'
