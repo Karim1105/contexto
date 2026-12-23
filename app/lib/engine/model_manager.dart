@@ -64,6 +64,17 @@ class Hardware {
         why: 'Your graphics card has ${vramGb.round()} GB of memory, so the Best model runs on it at full speed.'
       );
     }
+    if (vramGb >= 3.5 && ramGb >= 11) {
+      // A 4 GB card (RTX 3050 laptop, say) holds about 12 of the 7B's 32 layers; the engine's
+      // memory fit offloads what fits and the rest runs on the processor: about 3 s a sentence
+      // on a 4 GB laptop card, against about 9 s on the processor alone.
+      return (
+        models: ['lite', 'full'],
+        fullOnGpu: true,
+        why: 'Your graphics card has ${vramGb.round()} GB of memory, so the Best model runs partly on it: '
+            'a few seconds a sentence.'
+      );
+    }
     if (ramGb >= 15) {
       return (
         models: ['lite', 'full'],
