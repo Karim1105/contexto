@@ -29,7 +29,7 @@ On first launch the app checks your hardware and recommends which translation mo
 | Model | Size | Runs well on |
 |---|---|---|
 | Fast (1.8B) | 1.9 GB | Any laptop with 8 GB of memory, most phones |
-| Best (7B) | 5.1 GB | A graphics card with 6 GB, 16 GB of memory, or a flagship phone (12 GB) |
+| Best (7B) | 5.1 GB | A graphics card with 6 GB (about 1 s a sentence), a 4 GB card such as a laptop RTX 3050 (part of the model on the card, about 3 s), 16 GB of memory on the processor alone (about 9 s), or a flagship phone (12 GB) |
 | Egyptian Arabic add-on | 84 MB | Used with the Best model whenever Egyptian Arabic is involved |
 
 Our fine-tuned models are on Hugging Face: **[Tigeroats/contexto-models](https://huggingface.co/Tigeroats/contexto-models)**.
